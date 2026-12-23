@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Your Better Brain</title>
+<meta name="description" content="A revision brain for AQA A-level Psychology.">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Your Better Brain"><meta property="og:description" content="A revision brain for AQA A-level Psychology."><meta property="og:image" content="https://8bb958mmgw-prog.github.io/open-vault/brain/icon-512.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070a0e">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Better Brain"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>/* Safari opens the app at the address it was added from, which holds the key to the letter, so its manifest names no start page */document.head.append(Object.assign(document.createElement("link"),{rel:"manifest",href:"onbeforeinstallprompt"in window?"app.webmanifest":"app-safari.webmanifest"}))</script>
+
+
+<style>@font-face {
+  font-family: 'Geologica';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(font-0.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Federo';
+  font-style: normal;
+  font-weight: 400;
+  src: url(font-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'La Belle Aurore';
+  font-style: normal;
+  font-weight: 400;
+  src: url(font-2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+#gift[hidden]{display:none}#app{display:none;position:fixed;right:36px;bottom:calc(var(--led) + 14px);background:#0b1118cc;min-height:44px;padding:0 18px;border-radius:22px;box-shadow:0 0 0 1.5px var(--p);font-size:15.5px;pointer-events:auto}@media(min-width:900px){#app:not([hidden]){display:block}}body.gifted #app,body.sheet #app,body.lens #app{visibility:hidden}
+
+:root{--sabn:0;color-scheme:dark;--ink:#eef2ec;--dim:#a3b2b6;--bg:#070a0e;--p:#cfe6ea;--deep:color-mix(in oklab,var(--p) 7%,#080b10);--mid:color-mix(in oklab,var(--p) 17%,#0c1117);--line:color-mix(in oklab,var(--p) 34%,#141b22);--pale:color-mix(in oklab,var(--p) 62%,#fff);--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:var(--bg);overflow:hidden;overscroll-behavior:none}
+body{color:var(--ink);font:350 16.5px/1.55 Geologica,"Avenir Next","Segoe UI",sans-serif;font-variation-settings:"SHRP" 0;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-weight:250;font-variation-settings:"SHRP" 100;margin:0;line-height:1.06;letter-spacing:-.018em;text-wrap:balance}
+b,strong{font-weight:600;color:#fff}i{font-style:normal;color:#fff}
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#stage.drag{cursor:grabbing}
+#c,#lines{position:absolute;inset:0;width:100%;height:100%;display:block}#lines{pointer-events:none;transition:opacity .18s}
+header{position:fixed;top:calc(16px + var(--sat));left:20px;right:20px;pointer-events:none;transition:opacity .3s}
+header h1,#load b{font-family:Federo,Geologica,serif;font-weight:400;letter-spacing:.005em;line-height:1;color:#f4fbff;text-shadow:0 0 22px #7fd8ff59,0 0 3px #bfeaff40}header h1{font-size:clamp(28px,4.8vw,66px);white-space:nowrap}
+header p{margin:6px 0 0;max-width:36ch;color:var(--dim);font-size:14.5px;line-height:1.35}
+#prog{margin-top:5px;font-size:14.5px;line-height:1.3;color:var(--dim)}#prog b{font-weight:600;font-size:16px}
+#gift{position:fixed;z-index:4;top:calc(8px + var(--sat));right:10px;display:flex;align-items:center;gap:2px;height:60px;text-align:right;transition:opacity .3s}#gift span{font:400 15px/1.02 "La Belle Aurore",Federo,cursive;width:88px;color:#ffd9e0;text-shadow:0 0 8px #05080b,0 0 14px #ff4a7466;padding-top:6px}#gift canvas{display:block;width:62px;height:62px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}#gift:hover canvas,#gift:active canvas{transform:scale(1.12) rotate(-5deg)}
+body.sheet #gift{opacity:0;visibility:hidden}body.gifted header,body.gifted #tags,body.gifted #lines,body.gifted #dock,body.gifted #sb,body.gifted #gift,body.gifted #note,body.gifted #rule{opacity:0}
+body.sheet[data-flat] #gift{opacity:1;visibility:visible;top:auto;bottom:calc(12px + var(--sab));z-index:9;background:#1a0a12;border-radius:32px;padding-left:16px}body[data-flat].gifted #scroll,body.gifted[data-flat] #gift{opacity:0}@media(max-width:340px){header h1{font-size:17px!important}#gift{right:4px}#gift span{font-size:13px;width:74px}}
+.code{display:block;width:100%;min-height:50px;margin:18px 0 14px;padding:10px 18px;background:#0b1118;border:0;box-shadow:inset 0 0 0 1.5px #ffffff55;border-radius:25px;color:#fff;font-size:16px;font-family:inherit}.code:focus{outline:none;box-shadow:inset 0 0 0 2px var(--p)}
+#letter{position:fixed;inset:0;z-index:15;overflow:hidden auto;overscroll-behavior:contain;background:radial-gradient(120% 80% at 50% 20%,#2a08168c,#0a050ce6);opacity:0;transition:opacity .38s}#letter.in{opacity:1}#letter[hidden]{display:none}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sheetof{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(14px + var(--sat)) 18px calc(26px + var(--sab))}
+#rose{width:min(330px,82vw);height:min(250px,34vh);margin-bottom:-34px;position:relative;z-index:1;pointer-events:none}
+#letter article{position:relative;width:min(520px,100%);padding:52px 30px 26px;color:#3c1420;background:#f3e4d2;background-image:linear-gradient(178deg,#0000 49.7%,#8a5a4a26 50%,#fff6 50.4%,#0000 51%),radial-gradient(130% 90% at 20% 10%,#fff8ecb3,#0000 60%),radial-gradient(90% 60% at 100% 100%,#c9967a59,#0000 70%);clip-path:polygon(0 .6%,9% 0,23% .5%,41% .1%,60% .6%,78% 0,92% .5%,100% .2%,99.5% 14%,100% 33%,99.4% 52%,100% 71%,99.5% 88%,100% 99.6%,88% 100%,70% 99.4%,52% 100%,33% 99.5%,16% 100%,0 99.5%,.5% 82%,0 63%,.6% 45%,0 26%,.4% 12%);font:400 25px/1.36 "La Belle Aurore",cursive;transform:translateY(26px);opacity:0;transition:transform .9s .25s cubic-bezier(.2,.8,.2,1),opacity .7s .25s}
+#letter.in article{transform:none;opacity:1}#letter article p{margin:0 0 13px;opacity:0;transition:opacity 1s}#letter.in article p{opacity:1}#letter.in p:nth-child(1){transition-delay:.9s}#letter.in p:nth-child(2){transition-delay:1.5s}#letter.in p:nth-child(3){transition-delay:2.4s}#letter.in p:nth-child(4){transition-delay:3.1s}#letter.in p:nth-child(5){transition-delay:3.7s}
+#letter .sig{text-align:right;font-size:31px;margin:4px 6px 0!important;color:#9c1838}@media(max-height:850px){#rose{height:min(210px,27vh)}#letter article{font-size:min(23px,3.5vh)!important;line-height:1.28;padding-top:44px!important;padding-bottom:18px!important}#letter article p{margin-bottom:9px}#sheetof{padding-top:calc(4px + var(--sat));padding-bottom:calc(12px + var(--sab))}#shut{margin-top:12px!important}}
+#shut{margin-top:20px;--p:#ff6f8f;position:relative}
+#tags{transition:opacity .18s}#tags button{position:absolute;left:0;top:0;white-space:nowrap;font-weight:500;font-size:14.5px;line-height:1.1;padding:11px 3px 10px;touch-action:none;color:#fff;text-shadow:0 0 5px #05080b,0 0 12px #05080b,0 1px 2px #05080b;transition:opacity .25s}
+#tags button::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:color-mix(in srgb,var(--q) var(--d),#0a0f14);box-shadow:0 0 0 1.5px var(--q),0 0 9px color-mix(in srgb,var(--q) var(--d),transparent);vertical-align:.02em}
+#tags button.off{opacity:.38}
+body.turning #tags,body.turning #lines{opacity:0}
+#dock{position:fixed;left:0;right:0;bottom:0;height:var(--led);pointer-events:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+#axon{position:absolute;left:0;bottom:0;width:100%;height:calc(var(--led) + 24px)}
+#things button{position:absolute;pointer-events:auto;transform:translate(-50%,0);display:flex;align-items:flex-end;justify-content:center;font-weight:500;font-size:14px;line-height:1.1;color:#fff;text-shadow:0 0 6px #05080b,0 0 10px #05080b}
+#bar{position:fixed;z-index:5;pointer-events:none}
+#sb{position:fixed;z-index:6;left:16px;right:16px;bottom:calc(var(--led) + 4px);height:54px;display:flex;align-items:center;transition:opacity .3s}
+#sb::before{content:"";position:absolute;inset:0;border-radius:27px;background:#0b1118;border:1.5px solid #5d757c;box-shadow:0 0 0 5px #0b111880,0 0 26px #9fd8e01f}
+#sb.on::before,#sb:focus-within::before{border-color:#e9fbff}
+#sb canvas{position:relative;flex:none;width:54px;height:54px;pointer-events:none}
+#find{position:relative;flex:1;height:100%;background:none;border:0;padding:0 8px 2px 7px;font-size:17px;font-weight:400;color:#fff;outline:none;-webkit-appearance:none;appearance:none}#find::placeholder{color:#a9babd;opacity:1}#find::-webkit-search-cancel-button{display:none}
+#clr{position:relative;flex:none;width:48px;height:54px;font-size:24px;font-weight:250;display:none}#sb.has #clr{display:block}
+#back{position:fixed;z-index:7;left:8px;top:calc(8px + var(--sat));width:48px;height:48px;display:none;place-items:center}#back svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body.sheet header,body.sheet #tags,body.sheet #lines{opacity:0;visibility:hidden}
+body.sheet #dock{transform:translateY(110%);opacity:0}
+body.sheet #back{display:grid}body.sheet #sb{left:58px;right:12px;top:calc(8px + var(--sat));bottom:auto;height:48px}body.sheet #sb canvas{width:46px;height:46px}
+body.sheet #sb::before{box-shadow:none}
+#bar{left:0;right:0;top:0;height:calc(64px + var(--sat));background:var(--deep);opacity:0;transition:opacity .2s}body.sheet.scrolled #bar{opacity:1}
+/* pages: one ordinary full-size scroller, so a finger anywhere on it scrolls */
+#scroll{position:fixed;inset:0;z-index:4;overflow-y:scroll;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:none;scrollbar-color:#4b5c62 transparent}
+body.sheet #scroll{display:block}
+#sheet{position:relative;padding:0 20px calc(72px + var(--sab));background:var(--deep);min-height:calc(100% - var(--gap,36vh));margin-top:var(--gap,36vh);animation:rise .4s cubic-bezier(.2,.8,.2,1)}@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+#sheet:focus{outline:none}#sheet::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:min(110px,calc(var(--gap,36vh)*.34));background:linear-gradient(to top,var(--deep),transparent);pointer-events:none}
+.top{position:relative}.top h2{font-size:clamp(38px,10.4vw,60px);margin:0 0 10px;padding-top:4px}.lede{margin:0 0 16px;max-width:60ch;color:var(--dim)}
+.link{margin:0 0 20px;max-width:66ch}.link b{color:var(--pale)}
+.cells{display:flex;flex-wrap:wrap;gap:0;margin:0 0 14px -9px}.cells button{width:34px;height:40px;display:grid;place-items:center}.cells i{width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1.5px var(--p)}.cells .done i{background:var(--p);box-shadow:0 0 0 1.5px var(--p),0 0 14px var(--p)}
+.plate{margin:0 0 24px}.plate svg{display:block;width:100%;max-width:560px;height:auto;overflow:visible;font-family:inherit}.plate figcaption{color:var(--dim);font-size:15px;margin-top:10px}
+.plate text{fill:var(--ink);font-weight:400;letter-spacing:-.028em}.plate .d{fill:var(--dim)}.plate .l{fill:none;stroke:color-mix(in oklab,var(--p) 45%,#dfe9ea);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.plate .b{fill:color-mix(in oklab,var(--p) 13%,#0a0e13);stroke:color-mix(in oklab,var(--p) 60%,#5b6b70);stroke-width:1.3}.plate .b.p{fill:color-mix(in oklab,var(--p) 42%,#0b1015);stroke:var(--p)}.plate .f{fill:var(--p)}.plate .p2{stroke:var(--p);stroke-width:2.6}.plate .th{stroke-width:1}
+.drop{animation:drop 2s linear infinite}@keyframes drop{0%{transform:translateY(-14px);opacity:0}25%{opacity:1}80%{opacity:1}100%{transform:translateY(17px);opacity:0}}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.btn{min-height:48px;padding:10px 20px;background:var(--p);color:#0a0d11;font-weight:600;border-radius:24px;transition:filter .15s}.btn:hover{filter:brightness(1.12)}.btn:active{filter:brightness(.85)}.btn.alt{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px var(--p)}
+.sec{font-size:30px;margin:38px 0 10px}
+.tog{display:flex;text-align:left;align-items:center;gap:10px;min-height:46px;font-weight:500}.tog::before,.chips button::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1.5px var(--p);transition:background .15s}.tog[aria-pressed=true]::before,.chips button[aria-pressed=true]::before{background:var(--p);box-shadow:0 0 0 1.5px var(--p),0 0 14px var(--p)}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;gap:13px;align-items:center;min-height:62px;padding:10px 0;font-weight:500;font-size:18px;line-height:1.25;-webkit-tap-highlight-color:transparent}summary::-webkit-details-marker{display:none}
+summary small{display:block;font-size:14px;font-weight:350;color:var(--dim);margin-top:3px}
+.dab{flex:none;width:14px;height:14px;margin:0 2px;border-radius:50%;box-shadow:0 0 0 1.5px var(--p)}.done .dab{background:var(--p);box-shadow:0 0 0 1.5px var(--p),0 0 16px var(--p)}
+details[open]>summary{color:var(--pale)}
+.pt{padding:2px 0 28px}.pt h4{font:500 14.5px/1.2 Geologica,sans-serif;margin:26px 0 9px;color:var(--p)}.pt h4:first-child{margin-top:2px}
+.pt ul{margin:0;padding:0;list-style:none}.pt li{position:relative;padding-left:19px;margin:0 0 11px;max-width:66ch}.pt li::before{content:"";position:absolute;left:1px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--p)}
+.ev li{padding-left:28px;margin-bottom:17px}.ev li::before{content:"+";background:none;left:0;top:-.02em;width:20px;height:auto;font-weight:400;font-size:25px;line-height:1;color:#8fe39a}.ev li.no::before{content:"−";color:#ff9d8a}.ev li b.hl{display:block;font-size:17px;line-height:1.35;margin-bottom:3px}
+.pt .ex li{padding-left:0}.pt .ex li::before{display:none}.yr{color:var(--p);font-weight:600}
+.tip{background:var(--mid);border-radius:14px;padding:14px 17px;margin:22px 0 0;max-width:68ch}.tip p{margin:0}.tip p+p{margin-top:9px}.tip h4{margin:0 0 6px!important}
+dl{margin:0;max-width:66ch}dt{font-weight:600;color:#fff}dd{margin:0 0 11px}
+.cover .hid:not(.see){cursor:pointer}.cover .hid:not(.see)>*,.cover .hid:not(.see){color:transparent!important;text-shadow:none}.cover .hid:not(.see){background:repeating-linear-gradient(to bottom,transparent 0 .3em,var(--mid) .3em 1.25em,transparent 1.25em 1.55em);border-radius:4px}
+.ma p{margin:0 0 14px;max-width:66ch;padding-left:52px;position:relative}.ma p span{position:absolute;left:0;top:.1em;font-size:13.5px;font-weight:600}.a1{color:#7fd3ff}.a2{color:#ffd36b}.a3{color:#ff9fb6}
+.split{display:flex;gap:3px;height:9px;margin:4px 0 9px;max-width:420px}.split i{border-radius:5px}
+.q{padding:4px 0 20px}.q ol,.q ul{margin:6px 0 0;padding-left:22px}.q li{margin-bottom:6px;max-width:64ch}.mk{flex:none;margin-left:auto;font-weight:500;color:var(--p);white-space:nowrap;font-size:15px}
+.pqs{list-style:none;margin:0;padding:0}.pqs li{padding:11px 0;border-top:1px solid var(--line);max-width:68ch}.pqs button{text-align:left;width:100%;min-height:46px}
+.cut ul{padding:0;margin:0 0 18px;list-style:none}.cut li{margin-bottom:8px;text-decoration:line-through;text-decoration-color:#ff9d8a;text-decoration-thickness:1.5px;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:0 20px;margin:0 0 12px}.chips button{min-height:46px;display:flex;align-items:center;gap:10px;font-weight:400;text-align:left}.chips button[aria-pressed=true]{color:#fff;font-weight:600}
+.lab{display:block;color:var(--p);font-weight:500;font-size:14.5px;margin:20px 0 4px}
+.ask{font-weight:300;font-size:clamp(22px,5.7vw,30px);line-height:1.32;letter-spacing:-.008em;margin:6px 0 22px;max-width:30em}
+.ans{display:grid;max-width:640px;border-top:1px solid var(--line)}.ans button{display:flex;gap:14px;align-items:center;text-align:left;min-height:60px;padding:13px 0;border-bottom:1px solid var(--line);font-weight:450;font-size:17px;line-height:1.35}.ans button::before{content:"";flex:none;width:15px;height:15px;margin:0 3px;border-radius:50%;box-shadow:0 0 0 1.5px var(--p)}.ans button.y{color:#a6f0ae}.ans button.y::before{background:#7be388;box-shadow:0 0 18px #7be388}.ans button.n{color:#ffb0a0}.ans button.n::before{background:#ff7f68;box-shadow:0 0 18px #ff7f68}.ans button:disabled{cursor:default}
+/* a flashcard is a microscope slide */
+.card{display:grid;grid-template-columns:44px 1fr;width:100%;max-width:640px;min-height:250px;text-align:left;border-radius:5px;background:linear-gradient(90deg,#d9e8e8 0 44px,color-mix(in oklab,var(--p) 14%,#10171d) 44px);box-shadow:0 0 0 1px #ffffff30,0 0 50px color-mix(in oklab,var(--p) 25%,transparent)}.card small{writing-mode:vertical-rl;transform:rotate(180deg);color:#1b272b;font-size:14px;font-weight:500;place-self:center;padding:10px 0}.card div{padding:24px 20px 26px}.card em{font-style:normal;font-weight:300;font-size:28px;line-height:1.2;letter-spacing:-.01em}.card p{margin:16px 0 0;font-size:17.5px}
+.res{font-weight:200;font-variation-settings:"SHRP" 100;font-size:92px;line-height:1;margin:6px 0 20px;letter-spacing:-.03em}
+.hit{display:grid;grid-template-columns:14px 1fr;gap:3px 14px;width:100%;text-align:left;padding:15px 0;border-top:1px solid var(--line);min-height:56px;line-height:1.42;align-items:start}.hit::before{content:"";width:12px;height:12px;margin-top:6px;border-radius:50%;background:var(--h,var(--p));box-shadow:0 0 14px var(--h,var(--p))}.hit>*{grid-column:2}.hit b{font-size:17.5px;font-weight:500}.hit b::before{content:none}.hit span{color:var(--dim);font-size:15px}.hit.big b{font-size:23px;font-weight:300;letter-spacing:-.01em;line-height:1.2}.hit>b:first-child{grid-row:1}
+mark{background:none;color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:var(--h,var(--p));text-underline-offset:3px;text-decoration-thickness:2px}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 8px;max-width:680px}.days b{display:block;font-weight:200;font-variation-settings:"SHRP" 100;font-size:clamp(46px,14vw,80px);line-height:1;letter-spacing:-.04em}.days span{display:block;line-height:1.35;font-size:14.5px;color:var(--dim)}
+.body p{max-width:66ch;margin:0 0 12px}.body ul{padding-left:20px;margin:0 0 14px;max-width:66ch}.body li{margin-bottom:8px}.body a{color:var(--pale)}.small{font-size:14.5px;color:var(--dim)}
+#note{position:fixed;left:16px;right:16px;bottom:calc(var(--led) + 72px);background:#0b1118;border-radius:18px;box-shadow:0 0 0 1.5px var(--p);padding:14px 18px 16px;display:none}#note h3{font-size:24px;margin-bottom:6px}#note p{margin:0 0 11px;line-height:1.42;font-size:15.5px}body.lens:not(.sheet) #note{display:block}#note .btn{min-height:44px;padding:8px 17px}
+#rule{position:fixed;display:none;font-size:13px;color:var(--dim);pointer-events:none;text-align:center;line-height:1.2}#rule::before{content:"";display:block;height:7px;border:1px solid #a3b2b6;border-top:0;margin-bottom:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#load{position:fixed;inset:0;z-index:20;display:grid;place-content:center;text-align:center;background:var(--bg);transition:opacity .7s;color:var(--dim)}#load b{font-size:44px;margin-bottom:10px}
+@media(min-width:900px){header{left:44px;top:34px;right:auto}#prog{font-size:16.5px}#prog b{font-size:19px}#gift{top:26px;right:36px;height:84px;gap:6px}#gift span{font-size:23px;width:140px}#gift canvas{width:84px;height:84px}#letter article{padding:62px 52px 34px;font-size:29px}header p{font-size:16.5px;max-width:32ch}#tags button{font-size:16px}#things button{font-size:15.5px}
+ #sb{left:calc(50% - 230px);right:auto;width:460px;bottom:34px;height:60px}#sb::before{border-radius:30px}#sb canvas{width:60px;height:60px}#find{font-size:18px}
+ #scroll,#bar{left:auto;width:min(720px,54vw)}#sheet{--gap:0px;margin-top:0;min-height:100%;padding:92px 48px 72px 44px;animation-name:slide}@keyframes slide{from{opacity:0;transform:translateX(40px)}}#sheet::before{top:0;bottom:0;left:auto;right:calc(100% - 1px);width:120px;height:auto;background:linear-gradient(to left,var(--deep),transparent)}
+ #scroll{overflow-x:visible;overflow:hidden scroll;padding-left:120px;width:calc(min(720px,54vw) + 120px);pointer-events:auto}
+ #bar{height:78px}body.sheet #back{left:calc(100vw - min(720px,54vw) + 30px);top:16px}body.sheet #sb{left:calc(100vw - min(720px,54vw) + 84px);right:48px;width:auto;top:16px}
+ #note{left:44px;right:auto;bottom:auto;top:210px;width:330px}#rule{display:block;left:44px;bottom:calc(var(--led) + 22px)}}
+@media(min-width:600px) and (max-width:899px){header p{max-width:60ch;font-size:16px}#tags button{font-size:16px}.top h2{font-size:64px}}
+@media(max-width:380px){#tags button{font-size:13.5px}#things button{font-size:13px}#find{font-size:16px}}
+@media(max-height:699px) and (min-width:900px){header{top:22px}header p{display:none}}
+@media(max-height:699px) and (max-width:899px){header h1{font-size:min(25px,6.6vw);padding-top:1px}#gift{top:calc(3px + var(--sat));height:56px}header p{display:none}#prog{margin-top:2px;font-size:13.5px}#prog b{font-size:15px}#note{padding:11px 15px 12px}#note h3{font-size:20px}#note p{font-size:14.5px;line-height:1.35;margin-bottom:8px}}
+body.flatwide #tags,body.flatwide #lines,body.flatwide header p{display:none}body.flatwide #note{right:auto;width:46vw;bottom:auto;top:48px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div id="stage"><canvas id="c" aria-hidden="true"></canvas><svg id="lines" aria-hidden="true"></svg><nav id="tags" aria-label="Topics on the brain"></nav></div>
+<header><h1>Your Better Brain</h1><p id="cap"></p><div id="prog" aria-live="polite"></div><button id="app" type="button" hidden>Install as an app</button></header>
+<button id="gift" type="button" hidden><span></span><canvas id="bud" aria-hidden="true"></canvas></button>
+<div id="rule" aria-hidden="true">20 mm</div>
+<aside id="note" aria-live="polite"></aside>
+<nav id="dock" aria-label="Tools"><canvas id="axon" aria-hidden="true"></canvas><div id="things"></div></nav>
+<div id="scroll"><main id="sheet" tabindex="-1"></main></div>
+<div id="bar"></div><button id="back" type="button" aria-label="Back to the brain"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M15.500 5C13 9 10 11.500 5.500 13c4.500 1.500 7.500 4 10 8M6 13h15"/></svg></button>
+<form id="sb" role="search" action="#"><canvas id="soma" aria-hidden="true"></canvas><label class="sr" for="find">Search every topic, study and term</label><input type="search" id="find" placeholder="Search anything" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" id="clr" aria-label="Clear search">×</button></form>
+<div id="letter" role="dialog" aria-modal="true" aria-label="A letter" hidden><canvas id="petals" aria-hidden="true"></canvas><div id="sheetof"><canvas id="rose" aria-hidden="true"></canvas><article></article><button id="shut" class="btn" type="button">Back to the brain</button></div></div>
+<div id="load"><b>Your Better Brain</b><span>Growing the neurons</span></div>
+<script type="application/json" id="sealed">{"iv":"KJfkcSBtobXp_mZg","data":"Td1K0mHt5oCx5ls64b8dQh0gMif5gY2AIQrIuHlyqUZmcoDtwJXmsoazDnWoZ1q3krWSSdYNvgnIW1xQJYIwBPREGoT9_51ltqnOKx5WPGZZYsQBGCX9BZBaoq8Dr0mTu45-sgHKcl80XEi1vPlHgIGd0-zVg0jUEu4QRtlCQf_iZ5OX611PpAcaFzfXw0y-nu250kjMH9PUyv9hp24Lady4hkHZs9TbEPd0agvH_PdWdgpDah9Car08QBbmdOOvRanqotHaDIz1pmCuinAX_gxBxXq3cUOIvVi3srhy7YEzNXaHnpfHhUOylrEfgd2Q46TPyx3mK_x9XvchhFsh_FxnwzebJl0-F6CtD6rYM5ZkZ0p2s09lFRJPR_gljzXsW3fUpn8-BO50LwZC-pFxm1s0DTdUa_JtLH1uIvc7VyG8vbp-oatYMgSjxpcHPyf0L8znUxWVTWi6xkrUIE-SpDVkgP3cBvMa2UR3"}</script><script src="content.js?v=fdf2912fce"></script><script src="plates.js?v=98db835249"></script><script src="search.js?v=be629bbcd1"></script><script src="dock.js?v=8ac282c690"></script><script src="three.min.js?v=7b1c5d75b2"></script><script src="brain-mesh.js?v=693ddd74f0"></script><script src="nerves.js?v=5125e81024"></script><script src="brain.js?v=b5aa7e9039"></script><script src="solo.js?v=cebc042711"></script><script src="gift.js?v=b03baa29ca"></script><script src="app.js?v=b5e9e36f49"></script>
+<script type="text/plain" id="licences">YOUR BETTER BRAIN: LICENCES AND CREDITS
+
+An independent revision tool, not made or endorsed by AQA.
+The brain data was reduced, regrouped, recoloured and combined for this chart. It is for revision only, not for medical use.
+
+Cortex surface and Desikan-Killiany labels: FreeSurfer fsaverage, supplied through TemplateFlow (tpl-fsaverage).
+Deep structures: Harvard-Oxford subcortical atlas, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ (adapted; the adapted shapes are shared under the same licence).
+Cerebellum: Diedrichsen et al. (2009), A probabilistic MR atlas of the human cerebellum, NeuroImage 46.
+Template: MNI152NLin2009cAsym and MNI152NLin6Asym.
+Fonts: Geologica, Federo and La Belle Aurore, SIL Open Font License 1.1, https://openfontlicense.org
+
+======== FREESURFER ========
+
+SPDX-License-Identifier: LicenseRef-FreeSurfer
+
+All or portions of this licensed product (such portions are the "Software") have been
+obtained under license from The General Hospital Corporation "MGH" and are subject to
+the following terms and conditions:
+
+         FreeSurfer Software License Agreement ("Agreement")
+                    Version 1.0 (February 2011)
+
+This Agreement covers contributions to and downloads from the
+FreeSurfer project ("FreeSurfer") maintained by The General Hospital
+Corporation, Boston MA, USA ("MGH"). Part A of this Agreement applies to
+contributions of software and/or data to FreeSurfer (including making
+revisions of or additions to code and/or data already in FreeSurfer). Part
+B of this Agreement applies to downloads of software and/or data from
+FreeSurfer. Part C of this Agreement applies to all transactions with
+FreeSurfer. If you distribute Software (as defined below) downloaded from
+FreeSurfer, all of the paragraphs of Part B of this Agreement must be
+included with and apply to such Software.
+
+Your contribution of software and/or data to FreeSurfer (including prior
+to the date of the first publication of this Agreement, each a
+"Contribution") and/or downloading, copying, modifying, displaying,
+distributing or use of any software and/or data from FreeSurfer
+(collectively, the "Software") constitutes acceptance of all of the
+terms and conditions of this Agreement. If you do not agree to such
+terms and conditions, you have no right to contribute your
+Contribution, or to download, copy, modify, display, distribute or use
+the Software.
+
+PART A. CONTRIBUTION AGREEMENT - License to MGH with Right to Sublicense
+("Contribution Agreement").
+
+1. As used in this Contribution Agreement, "you" means the individual
+   contributing the Contribution to FreeSurfer and the institution or
+   entity which employs or is otherwise affiliated with such
+   individual in connection with such Contribution.
+
+2. This Contribution Agreement applies to all Contributions made to
+   FreeSurfer, including without limitation Contributions made prior to
+   the date of first publication of this Agreement. If at any time you
+   make a Contribution to FreeSurfer, you represent that (i) you are
+   legally authorized and entitled to make such Contribution and to
+   grant all licenses granted in this Contribution Agreement with
+   respect to such Contribution; (ii) if your Contribution includes
+   any patient data, all such data is de-identified in accordance with
+   U.S. confidentiality and security laws and requirements, including
+   but not limited to the Health Insurance Portability and
+   Accountability Act (HIPAA) and its regulations, and your disclosure
+   of such data for the purposes contemplated by this Agreement is
+   properly authorized and in compliance with all applicable laws and
+   regulations; and (iii) you have preserved in the Contribution all
+   applicable attributions, copyright notices and licenses for any
+   third party software or data included in the Contribution.
+
+3. Except for the licenses granted in this Agreement, you reserve all
+   right, title and interest in your Contribution.
+
+4. You hereby grant to MGH, with the right to sublicense, a
+   perpetual, worldwide, non-exclusive, no charge, royalty-free,
+   irrevocable license to use, reproduce, make derivative works of,
+   display and distribute the Contribution. If your Contribution is
+   protected by patent, you hereby grant to MGH, with the right to
+   sublicense, a perpetual, worldwide, non-exclusive, no-charge,
+   royalty-free, irrevocable license under your interest in patent
+   rights covering the Contribution, to make, have made, use, sell and
+   otherwise transfer your Contribution, alone or in combination with
+   any other code.
+
+5. You acknowledge and agree that MGH may incorporate your
+   Contribution into FreeSurfer and may make FreeSurfer available to members
+   of the public on an open source basis under terms substantially in
+   accordance with the Software License set forth in Part B of this
+   Agreement. You further acknowledge and agree that MGH shall
+   have no liability arising in connection with claims resulting from
+   your breach of any of the terms of this Agreement.
+
+6. YOU WARRANT THAT TO THE BEST OF YOUR KNOWLEDGE YOUR CONTRIBUTION
+   DOES NOT CONTAIN ANY CODE THAT REQURES OR PRESCRIBES AN "OPEN
+   SOURCE LICENSE" FOR DERIVATIVE WORKS (by way of non-limiting
+   example, the GNU General Public License or other so-called
+   "reciprocal" license that requires any derived work to be licensed
+   under the GNU General Public License or other "open source
+   license").
+
+PART B. DOWNLOADING AGREEMENT - License from MGH with Right to Sublicense
+("Software License").
+
+1. As used in this Software License, "you" means the individual
+   downloading and/or using, reproducing, modifying, displaying and/or
+   distributing the Software and the institution or entity which
+   employs or is otherwise affiliated with such individual in
+   connection therewith. The General Hospital Corporation ("MGH")
+   hereby grants you, with right to sublicense, with
+   respect to MGH's rights in the software, and data, if any,
+   which is the subject of this Software License (collectively, the
+   "Software"), a royalty-free, non-exclusive license to use,
+   reproduce, make derivative works of, display and distribute the
+   Software, provided that:
+
+(a) you accept and adhere to all of the terms and conditions of this
+Software License;
+
+(b) in connection with any copy of or sublicense of all or any portion
+of the Software, all of the terms and conditions in this Software
+License shall appear in and shall apply to such copy and such
+sublicense, including without limitation all source and executable
+forms and on any user documentation, prefaced with the following
+words: "All or portions of this licensed product (such portions are
+the "Software") have been obtained under license from The General Hospital
+Corporation "MGH" and are subject to the following terms and
+conditions:"
+
+(c) you preserve and maintain all applicable attributions, copyright
+notices and licenses included in or applicable to the Software;
+
+(d) modified versions of the Software must be clearly identified and
+marked as such, and must not be misrepresented as being the original
+Software; and
+
+(e) you consider making, but are under no obligation to make, the
+source code of any of your modifications to the Software freely
+available to others on an open source basis.
+
+2. The license granted in this Software License includes without
+   limitation the right to (i) incorporate the Software into
+   proprietary programs (subject to any restrictions applicable to
+   such programs), (ii) add your own copyright statement to your
+   modifications of the Software, and (iii) provide additional or
+   different license terms and conditions in your sublicenses of
+   modifications of the Software; provided that in each case your use,
+   reproduction or distribution of such modifications otherwise
+   complies with the conditions stated in this Software License.
+
+3. This Software License does not grant any rights with respect to
+   third party software, except those rights that MGH has been
+   authorized by a third party to grant to you, and accordingly you
+   are solely responsible for (i) obtaining any permissions from third
+   parties that you need to use, reproduce, make derivative works of,
+   display and distribute the Software, and (ii) informing your
+   sublicensees, including without limitation your end-users, of their
+   obligations to secure any such required permissions.
+
+4. The Software has been designed for research purposes only and has
+   not been reviewed or approved by the Food and Drug Administration
+   or by any other agency. YOU ACKNOWLEDGE AND AGREE THAT CLINICAL
+   APPLICATIONS ARE NEITHER RECOMMENDED NOR ADVISED. Any
+   commercialization of the Software is at the sole risk of the party
+   or parties engaged in such commercialization. You further agree to
+   use, reproduce, make derivative works of, display and distribute
+   the Software in compliance with all applicable governmental laws,
+   regulations and orders, including without limitation those relating
+   to export and import control.
+
+5. The Software is provided "AS IS" and neither MGH nor any
+   contributor to the software (each a "Contributor") shall have any
+   obligation to provide maintenance, support, updates, enhancements
+   or modifications thereto. MGH AND ALL CONTRIBUTORS SPECIFICALLY
+   DISCLAIM ALL EXPRESS AND IMPLIED WARRANTIES OF ANY KIND INCLUDING,
+   BUT NOT LIMITED TO, ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR
+   A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL
+   MGH OR ANY CONTRIBUTOR BE LIABLE TO ANY PARTY FOR DIRECT,
+   INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY OR CONSEQUENTIAL DAMAGES
+   HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY ARISING IN ANY WAY
+   RELATED TO THE SOFTWARE, EVEN IF MGH OR ANY CONTRIBUTOR HAS
+   BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. TO THE MAXIMUM
+   EXTENT NOT PROHIBITED BY LAW OR REGULATION, YOU FURTHER ASSUME ALL
+   LIABILITY FOR YOUR USE, REPRODUCTION, MAKING OF DERIVATIVE WORKS,
+   DISPLAY, LICENSE OR DISTRIBUTION OF THE SOFTWARE AND AGREE TO
+   INDEMNIFY AND HOLD HARMLESS MGH AND ALL CONTRIBUTORS FROM AND
+   AGAINST ANY AND ALL CLAIMS, SUITS, ACTIONS, DEMANDS AND JUDGMENTS
+   ARISING THEREFROM.
+
+6. None of the names, logos or trademarks of MGH or any of
+   MGH's affiliates or any of the Contributors, or any funding
+   agency, may be used to endorse or promote products produced in
+   whole or in part by operation of the Software or derived from or
+   based on the Software without specific prior written permission
+   from the applicable party.
+
+7. Any use, reproduction or distribution of the Software which is not
+   in accordance with this Software License shall automatically revoke
+   all rights granted to you under this Software License and render
+   Paragraphs 1 and 2 of this Software License null and void.
+
+8. This Software License does not grant any rights in or to any
+   intellectual property owned by MGH or any Contributor except
+   those rights expressly granted hereunder.
+
+PART C. MISCELLANEOUS
+
+This Agreement shall be governed by and construed in accordance with
+the laws of The Commonwealth of Massachusetts without regard to
+principles of conflicts of law. This Agreement shall supercede and
+replace any license terms that you may have agreed to previously with
+respect to FreeSurfer.
+
+
+======== MNI TEMPLATE ========
+
+SPDX-License-Identifier: LicenseRef-HPND-MNI
+
+Copyright (C) 1993-2004 Louis Collins, McConnell Brain
+Imaging Centre, Montreal Neurological Institute, McGill University.
+Permission to use, copy, modify, and distribute this software and
+its documentation for any purpose and without fee is hereby granted,
+provided that the above copyright notice appear in all copies.  The
+authors and McGill University make no representations about the
+suitability of this software for any purpose.  It is provided "as
+is" without express or implied warranty.  The authors are not
+responsible for any data loss, equipment damage, property loss, or
+injury to subjects or patients resulting from the use or misuse of
+this software package. 
+
+======== THREE.JS (MIT) ========
+
+The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+</script></body></html>

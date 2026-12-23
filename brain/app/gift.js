@@ -1,0 +1,46 @@
+/* A rose, worked out petal by petal as a real curved surface and shaded pixel by pixel. */
+window.Rose=(()=>{
+const NX=22,NT=640,T0=-2*Math.PI,T1=15*Math.PI;let zb=null,nb=null,cb=null,size=0;
+const P=new Float32Array(NX*NT*3),N=new Float32Array(NX*NT*3),S=new Float32Array(NX*NT*2);
+function shape(open){for(let j=0;j<NT;j++){const th=T0+(T1-T0)*j/(NT-1),phi=(Math.PI/2)*Math.exp(-th/((5.2+2.8*open)*Math.PI))*(.62+.38*open),m=((3.6*th)%(2*Math.PI)+2*Math.PI)%(2*Math.PI),k=1.25*Math.pow(1-m/Math.PI,2)-.25,X=1-.5*k*k;
+  for(let i=0;i<NX;i++){const x=i/(NX-1),y=1.95653*x*x*Math.pow(1.27689*x-1,2)*Math.sin(phi),r=X*(x*Math.sin(phi)+y*Math.cos(phi)),z=X*(x*Math.cos(phi)-y*Math.sin(phi)),o=(j*NX+i);P[o*3]=r*Math.sin(th);P[o*3+1]=r*Math.cos(th);P[o*3+2]=z;S[o*2]=x;S[o*2+1]=j/(NT-1)}}
+ for(let j=0;j<NT;j++)for(let i=0;i<NX;i++){const a=(j*NX+Math.min(NX-1,i+1))*3,b=(j*NX+Math.max(0,i-1))*3,c=(Math.min(NT-1,j+1)*NX+i)*3,d=(Math.max(0,j-1)*NX+i)*3,ux=P[a]-P[b],uy=P[a+1]-P[b+1],uz=P[a+2]-P[b+2],vx=P[c]-P[d],vy=P[c+1]-P[d+1],vz=P[c+2]-P[d+2];let x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;const l=Math.hypot(x,y,z)||1,o=(j*NX+i)*3;N[o]=x/l;N[o+1]=y/l;N[o+2]=z/l}}
+function draw(ctx,cx,cy,rad,o){o=Object.assign({open:1,spin:0,tilt:.72,glow:1},o);shape(o.open);const ss=o.fine||(rad<50?3:1.3),n=Math.max(24,Math.round(rad*2.5*ss));
+ if(size!==n){size=n;zb=new Float32Array(n*n);cb=document.createElement('canvas');cb.width=cb.height=n;nb=cb.getContext('2d').createImageData(n,n)}zb.fill(-1e9);const D=nb.data;D.fill(0);
+ const cs=Math.cos(o.spin),sn=Math.sin(o.spin),ct=Math.cos(o.tilt),st=Math.sin(o.tilt),sc=rad*1.02*ss,h=n/2,V=NX*NT,Q=new Float32Array(V*6);
+ for(let v=0;v<V;v++){const x=P[v*3]*cs-P[v*3+1]*sn,y=P[v*3]*sn+P[v*3+1]*cs,z=P[v*3+2]-.42,a=N[v*3]*cs-N[v*3+1]*sn,b=N[v*3]*sn+N[v*3+1]*cs,c=N[v*3+2],w=v*6;
+  Q[w]=h+x*sc;Q[w+1]=h-(y*ct+z*st)*sc;Q[w+2]=-y*st+z*ct;Q[w+3]=a;Q[w+4]=b*ct+c*st;Q[w+5]=-b*st+c*ct}
+ const tri=(A,B,C)=>{const a=A*6,b=B*6,c=C*6,x0=Q[a],y0=Q[a+1],x1=Q[b],y1=Q[b+1],x2=Q[c],y2=Q[c+1],ar=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0);if(Math.abs(ar)<1e-6)return;
+  const X0=Math.max(0,Math.ceil(Math.min(x0,x1,x2)-.5)),X1=Math.min(n-1,Math.floor(Math.max(x0,x1,x2)+.5)),Y0=Math.max(0,Math.ceil(Math.min(y0,y1,y2)-.5)),Y1=Math.min(n-1,Math.floor(Math.max(y0,y1,y2)+.5));
+  for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const w1=((x-x0)*(y2-y0)-(x2-x0)*(y-y0))/ar,w2=((x1-x0)*(y-y0)-(x-x0)*(y1-y0))/ar,w0=1-w1-w2;if(w0<-.02||w1<-.02||w2<-.02)continue;const z=w0*Q[a+2]+w1*Q[b+2]+w2*Q[c+2],p=y*n+x;if(z<=zb[p])continue;zb[p]=z;
+   let nx=w0*Q[a+3]+w1*Q[b+3]+w2*Q[c+3],ny=w0*Q[a+4]+w1*Q[b+4]+w2*Q[c+4],nz=w0*Q[a+5]+w1*Q[b+5]+w2*Q[c+5];if(nz<0){nx=-nx;ny=-ny;nz=-nz}
+   const u=w0*S[A*2]+w1*S[B*2]+w2*S[C*2],t=S[A*2+1]+(S[C*2+1]-S[A*2+1])*w2,L=Math.max(0,nx*-.42+ny*.62+nz*.66),rim=Math.pow(1-Math.min(1,nz),2.2),edge=Math.max(0,(u-.86)/.14),
+    ln=Math.abs(((u*9)%1)-.5)*2,line=rad>40?Math.max(0,(ln-.86)/.14)*.16:0,deep=.22+.78*u,ao=Math.min(1,.30+1.5*Math.max(0,.62-t)*0+.70*Math.min(1,u*1.12)),sh=(.07+.93*L*L*L)*deep*ao;
+   const q=p*4;D[q]=Math.min(255,30+232*sh+92*rim*.5+70*edge*L+150*line);D[q+1]=Math.min(255,3+20*sh+34*rim*.5+66*edge*L+40*line+46*L*L*L*L*u);D[q+2]=Math.min(255,14+42*sh+62*rim*.5+66*edge*L+56*line+44*L*L*L*L*u);D[q+3]=255}};
+ for(let j=0;j<NT-1;j++)for(let i=0;i<NX-1;i++){const a=j*NX+i;tri(a,a+1,a+NX);tri(a+1,a+NX+1,a+NX)}
+ // soften the outline: an edge pixel takes part of its cover from its neighbours
+ for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){const p=y*n+x;if(!D[p*4+3])continue;const c=(zb[p-1]>-1e8)+(zb[p+1]>-1e8)+(zb[p-n]>-1e8)+(zb[p+n]>-1e8);if(c<4)D[p*4+3]=60+c*42}
+ cb.getContext('2d').putImageData(nb,0,0);
+ if(o.glow){const G=o.reach||1.75,g=ctx.createRadialGradient(cx,cy,rad*.2,cx,cy,rad*G);g.addColorStop(0,`rgba(255,70,110,${.42*o.glow})`);g.addColorStop(.5,`rgba(220,40,90,${.15*o.glow})`);g.addColorStop(1,'rgba(200,30,80,0)');ctx.fillStyle=g;ctx.fillRect(cx-rad*2,cy-rad*2,rad*4,rad*4)}
+ if(o.under)o.under();ctx.imageSmoothingQuality='high';ctx.drawImage(cb,cx-n/ss/2,cy-n/ss/2,n/ss,n/ss)}
+function leaf(ctx,x,y,len,ang,w=.36){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(len*.25,-len*w,len*.75,-len*w*.8,len,0);ctx.bezierCurveTo(len*.75,len*w*.8,len*.25,len*w,0,0);const g=ctx.createLinearGradient(0,-len*w,0,len*w);g.addColorStop(0,'#5fd0a0');g.addColorStop(.48,'#17614c');g.addColorStop(.52,'#0c3a30');g.addColorStop(1,'#1d7a5c');ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(150,255,210,.55)';ctx.lineWidth=Math.max(.6,len*.014);ctx.stroke();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(len*.95,0);for(let i=1;i<6;i++){const a=i/6.5*len;ctx.moveTo(a,0);ctx.lineTo(a+len*.13,-len*w*.52*Math.sin(i/6.5*3.1));ctx.moveTo(a,0);ctx.lineTo(a+len*.13,len*w*.52*Math.sin(i/6.5*3.1))}ctx.globalAlpha=.6;ctx.stroke();ctx.restore()}
+return{draw,leaf}})();
+
+/* The gift: a rose in the corner, and the letter behind it. */
+window.Gift=function(B,$){
+const btn=$('gift'),box=$('letter'),rc=$('rose'),pc=$('petals'),still=B.st.reduced;let on=false,raf=0,t0=0,pushed=false,last=0,beat=0,late=0,P=[];
+const dpr=()=>Math.min(2,window.devicePixelRatio||1);
+function icon(){const c=$('bud'),r=btn.offsetHeight>70?1.35:1,s=62*r,d=dpr();c.width=c.height=s*d;c.style.width=c.style.height=s+'px';const x=c.getContext('2d');x.scale(d*r,d*r);Rose.draw(x,31,28,18,{open:.75,spin:.5,glow:1.1,under(){x.strokeStyle='#2f9a78';x.lineWidth=2;x.lineCap='round';x.beginPath();x.moveTo(31,34);x.quadraticCurveTo(33,48,27,59);x.stroke();Rose.leaf(x,31,49,17,-.35,.34);Rose.leaf(x,30.5,45,14,Math.PI+.35,.34)}})}
+function rose(k,t){const w=rc.clientWidth,h=rc.clientHeight,d=dpr(),R=Math.min(w*.30,h*.37);if(rc.width!==Math.round(w*d)){rc.width=Math.round(w*d);rc.height=Math.round(h*d)}const x=rc.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);const e=1-Math.pow(1-k,3),cx=w/2,cy=h*.45;
+ Rose.draw(x,cx,cy,R*(.55+.45*e),{open:.02+.98*e,fine:k===1?2.6:0,reach:1.2,spin:.6-(1-e)*1.6,tilt:.68,glow:1,under(){x.globalAlpha=e;const s=R*(.5+.5*e);Rose.leaf(x,cx-R*.35,cy+R*.45,s*1.25,2.62,.34);Rose.leaf(x,cx+R*.35,cy+R*.45,s*1.25,.52,.34);Rose.leaf(x,cx-R*.1,cy+R*.6,s*.95,2.05,.32);Rose.leaf(x,cx+R*.1,cy+R*.6,s*.95,1.09,.32);x.globalAlpha=1}})}
+function fall(dt,t){const w=innerWidth,h=innerHeight,d=Math.min(1.5,dpr());if(pc.width!==Math.round(w*d)){pc.width=Math.round(w*d);pc.height=Math.round(h*d)}const x=pc.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+ for(const p of P){p.y+=p.v*dt;p.a+=p.s*dt;p.x+=Math.sin(t*p.f+p.o)*14*dt;if(p.y>h+30){p.y=-30;p.x=Math.random()*w}const f=Math.cos(t*p.f*1.7+p.o);x.save();x.translate(p.x,p.y);x.rotate(p.a);x.scale(1,.25+.75*Math.abs(f));const g=x.createRadialGradient(-p.r*.2,-p.r*.2,0,0,0,p.r*1.2);g.addColorStop(0,f>0?'#ff8aa2':'#b3203f');g.addColorStop(1,f>0?'#c21f45':'#6d0f28');x.fillStyle=g;x.globalAlpha=p.k;x.beginPath();x.moveTo(0,p.r);x.bezierCurveTo(-p.r*1.25,p.r*.2,-p.r*.8,-p.r,0,-p.r*.62);x.bezierCurveTo(p.r*.8,-p.r,p.r*1.25,p.r*.2,0,p.r);x.fill();x.restore()}}
+let full=false;function loop(now){if(!on)return;raf=requestAnimationFrame(loop);const t=(now-t0)/1000;if(now-last<(t<2?16:42)||document.hidden)return;const dt=Math.min(.06,(now-last)/1000);last=now;if(!full){const k=Math.min(1,t/1.9);rose(k,t);full=k===1}else rc.style.transform=`rotate(${(1.6*Math.sin((t-1.9)*.7)).toFixed(3)}deg) scale(${(1+.022*Math.pow(Math.max(0,Math.sin((t-1.9)*2.6)),6)).toFixed(4)})`;fall(dt,t);
+ if(now-beat>2400){beat=now;B.tap(innerWidth/2,innerHeight*.3)}}
+function open(){if(on)return;on=true;box.hidden=false;box.scrollTop=0;document.body.classList.add('gifted');for(const e of document.body.children)if(e!==box&&!/SCRIPT|STYLE/.test(e.tagName))e.inert=true;try{history.pushState({gift:1},'');pushed=true}catch(e){pushed=false}
+ const w=innerWidth;P=Array.from({length:still?9:w<700?13:26},(_,i)=>({x:Math.random()*w,y:Math.random()*innerHeight*(still?1:1.2)-(still?0:innerHeight*.9),r:5+Math.random()*(i%4?5:10),v:16+Math.random()*26,a:Math.random()*6,s:(Math.random()-.5)*1.4,f:.5+Math.random()*.8,o:Math.random()*6,k:.45+Math.random()*.4}));
+ B.mood([.62,.16,.30],27.3);B.st.cover=false;B.wake();t0=last=performance.now();beat=t0-1700;full=false;rc.style.transform='';requestAnimationFrame(()=>{box.classList.add('in');if(still){rose(1,0);fall(0,0)}else loop(performance.now())});$('shut').focus({preventScroll:true})}
+function hide(){if(!on)return;on=false;cancelAnimationFrame(raf);box.classList.remove('in');document.body.classList.remove('gifted');for(const e of document.body.children)e.inert=false;Gift.back&&Gift.back();setTimeout(()=>{if(!on)box.hidden=true},still?0:380);btn.focus({preventScroll:true})}
+function shut(){const mine=pushed&&history.state&&history.state.gift;pushed=false;hide();if(mine){late++;history.back()}}
+btn.onclick=open;$('shut').onclick=shut;addEventListener('popstate',()=>{if(late){late--;return}if(on){pushed=false;hide()}});box.addEventListener('click',e=>{if(e.target===box||e.target.id==='petals'||e.target.id==='sheetof')shut()});
+box.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();shut()}});addEventListener('resize',()=>{icon();if(on){if(still||full)rose(1,0);if(still)fall(0,0)}});icon();return{open,shut,get on(){return on}}};

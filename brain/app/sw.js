@@ -1,0 +1,7 @@
+const V='better-brain-7d67357d955e',F=["./", "content.js?v=fdf2912fce", "plates.js?v=98db835249", "search.js?v=be629bbcd1", "dock.js?v=8ac282c690", "three.min.js?v=7b1c5d75b2", "brain-mesh.js?v=693ddd74f0", "nerves.js?v=5125e81024", "brain.js?v=b5aa7e9039", "gift.js?v=b03baa29ca", "app.js?v=b5e9e36f49", "solo.js?v=cebc042711", "app-safari.webmanifest", "app.webmanifest", "font-0.woff2", "font-1.woff2", "font-2.woff2", "icon-180.png", "icon-192.png", "icon-512.png", "icon-mask.png"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'no-cache'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('better-brain-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+// the page: newest from the internet if it answers within 4 seconds, else the saved copy. everything else: the saved copy first.
+self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;
+ if(q.mode==='navigate')e.respondWith((async()=>{const old=()=>caches.match('./',{ignoreSearch:true});try{const r=await Promise.race([fetch(q),new Promise((_,n)=>setTimeout(n,4000))]);if(r.ok)return r;return await old()||r}catch(x){return await old()||fetch(q)}})());
+ else e.respondWith(caches.match(q).then(r=>r||fetch(q)))});
