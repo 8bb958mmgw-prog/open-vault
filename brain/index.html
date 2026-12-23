@@ -5,15 +5,15 @@
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b0d1f">
 <style>
 [hidden]{display:none!important}:root{color-scheme:dark}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 30%,#35265f,#0b0d1f 64%);color:#eef2ec;font:18px/1.45 system-ui,sans-serif}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 30%,#35265f,#0b0d1f 64%);color:#eef2ec;font:18px/1.42 system-ui,sans-serif}
 main{padding:24px;max-width:420px}img{width:148px;height:148px;border-radius:33px;box-shadow:0 0 70px #7a3fb0}
 h1{font-weight:500;font-size:34px;line-height:1.1;margin:24px 0 10px}ol{text-align:left;padding-left:26px;color:#b9c3d6}li{margin:9px 0}b{color:#fff;font-weight:600}
-a{display:inline-block;margin-top:12px;padding:12px 10px;color:#fff;text-underline-offset:5px}
+a{display:inline-block;margin-top:12px;padding:12px 10px;color:#fff;font-size:15px;opacity:.75;text-underline-offset:5px}
 </style></head><body><main>
 <img src="icon-512.png" alt=""><h1 id="h">Better Brain</h1>
-<ol id="ios"><li><b>Stay on this page</b> and tap <b>Share</b></li><li>Tap <b>Add to Home Screen</b></li><li>If you see <b>Open as Web App</b>, turn it off</li><li>Tap <b>Add</b></li></ol>
+<ol id="ios"><li><b>Stay on this page</b> in <b>Safari</b> and tap <b>Share</b></li><li>Tap <b>Add to Home Screen</b></li><li>Check you see <b>this brain</b>. If <b>Open as Web App</b> is there, turn it off</li><li>Tap <b>Add</b></li></ol>
 <ol id="droid" hidden><li><b>Stay on this page</b> and tap the <b>⋮</b> menu</li><li>Tap <b>Add to Home screen</b></li><li>If it asks, choose <b>Create shortcut</b></li><li>Tap <b>Add</b></li></ol>
-<a id="go">Open it now</a>
+<a id="go">Skip the icon and just open it</a>
 </main>
 <script>
 // The page to open is named after #, which stays on the phone and is never sent to the server.
@@ -23,9 +23,10 @@ if(/Android/.test(navigator.userAgent)){$('ios').hidden=true;$('droid').hidden=f
 const hide=()=>{$('ios').hidden=$('droid').hidden=true};
 if(m){// Claude's own switch for keeping a link in the browser instead of the Claude app, so progress stays in one place.
  const url='https://claude.ai/artifact/'+m[2]+'#no_universal_links';$('go').href=url;
+ // The tab that showed the steps keeps showing them after a reload, so nobody adds the page behind it by mistake.
  // A browser that hasn't shown the steps yet shows them even for #go-, so being handed from one app's browser to Safari can't skip them.
- let seen=true;try{seen=localStorage.getItem('brain-steps')==='1';localStorage.setItem('brain-steps','1')}catch{}
- if(m[1]&&(seen||navigator.standalone)){hide();location.replace(url)}
- else history.replaceState(null,'','#go-'+m[2])}
+ let seen=true,here=false;try{here=sessionStorage.getItem('brain-tab')==='1';seen=localStorage.getItem('brain-steps')==='1';localStorage.setItem('brain-steps','1')}catch{}
+ if(m[1]&&(seen&&!here||navigator.standalone)){hide();location.replace(url)}
+ else{try{sessionStorage.setItem('brain-tab','1')}catch{}history.replaceState(null,'','#go-'+m[2])}}
 else{hide();$('go').hidden=true;$('h').textContent='This link is incomplete'}
 </script></body></html>
