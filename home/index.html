@@ -18,9 +18,10 @@ a{display:inline-block;margin-top:12px;padding:12px 10px;color:#f3e8c4;text-unde
 // The page to open is named after #, which stays on the phone and is never sent to the server.
 // First visit (#ID) shows the steps and turns the address into #go-ID, so the saved icon goes straight in.
 const m=location.hash.match(/^#(go-)?([A-Za-z0-9]{10,40})$/),go=document.getElementById('go');
-if(m){const url='https://claude.ai/artifact/'+m[2];go.href=url;
+if(m){// Claude's own switch for keeping a link in the browser instead of the Claude app, which may be signed in to another account.
+ const url='https://claude.ai/artifact/'+m[2]+'#no_universal_links';go.href=url;
  // A browser that hasn't shown the steps yet shows them even for #go-, so being handed from one app's browser to Safari can't skip them.
- let seen=true;try{seen=localStorage.getItem('steps')==='2';localStorage.setItem('steps','2')}catch{}
+ let seen=true;try{seen=localStorage.getItem('steps')==='3';localStorage.setItem('steps','3')}catch{}
  if(m[1]&&(seen||navigator.standalone)){document.getElementById('how').hidden=true;location.replace(url)}
  else history.replaceState(null,'','#go-'+m[2])}
 else{document.getElementById('how').hidden=true;go.hidden=true;document.getElementById('h').textContent='This link is incomplete'}
