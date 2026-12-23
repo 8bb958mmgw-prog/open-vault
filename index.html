@@ -15,6 +15,7 @@ a:focus-visible{outline:2px solid #fff}
 // Only Obsidian's own "open" and "new" links can be built here, nothing else.
 const p=new URLSearchParams(location.hash.slice(1)),q=[];
 for(const k of['vault','file','name','content'])if(p.get(k))q.push(k+'='+encodeURIComponent(p.get(k)));
+if(p.get('content')&&p.get('append')==='true')q.push('append=true');
 const url='obsidian://'+(p.get('content')?'new':'open')+(q.length?'?'+q.join('&'):'');
 document.getElementById('go').href=url;
 // Go once only, so coming back to this page doesn't bounce you into the app or add the same note twice.
