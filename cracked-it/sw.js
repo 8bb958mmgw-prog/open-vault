@@ -1,0 +1,7 @@
+const V='cracked-it-e28570de67b3',F=["./","content.js?v=dfe78a9e2e","search.js?v=f0ab8cf37f","maths.js?v=e222c328ed","three.min.js?v=7b1c5d75b2","metal.js?v=3dc37dd327","props.js?v=e07cb2ea2c","plates.js?v=7ff0317d07","vault.js?v=6a761d596a","solo.js?v=642cdf3edb","app.js?v=9c9918f571","app-safari.webmanifest","app.webmanifest","dock-exams.webp","dock-game.webp","dock-quiz.webp","dock-search.webp","font-0.woff2","font-1.woff2","font-2.woff2","icon-180.png","icon-192.png","icon-512.png","icon-mask.png","marble.webp"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'no-cache'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('cracked-it-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+// the page: newest from the internet if it answers within 4 seconds, else the saved copy. everything else: the saved copy first.
+self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;
+ if(q.mode==='navigate')e.respondWith((async()=>{const old=()=>caches.match('./',{ignoreSearch:true});try{const r=await Promise.race([fetch(q),new Promise((_,n)=>setTimeout(n,4000))]);if(r.ok)return r;return await old()||r}catch(x){return await old()||fetch(q)}})());
+ else e.respondWith(caches.match(q).then(r=>r||fetch(q)))});
