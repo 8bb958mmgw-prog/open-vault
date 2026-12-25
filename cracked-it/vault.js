@@ -24,7 +24,7 @@ function ringTex(){const[c,g]=cvs(RS),[d,b]=cvs(RS);g.fillStyle='#d2a24a';g.fill
  g.lineWidth=b.lineWidth=5;b.strokeStyle='#222';for(const r of[1.198,1.266,1.304,1.372]){for(const x of[g,b]){x.beginPath();x.arc(0,0,r*PX,0,TAU);x.stroke()}}
  const t=tex(c),u=tex(d,false);return[t,u]}
 /* ---------- the names on the boxes, cut into one sheet ---------- */
-const LW=768,LH=288,LC=2;
+const LW=768,LH=288,LC=2,LS=4/3;// LS: how much larger the names are cut than they are laid out
 function labels(){if(!labC)return;const g=labC[1],b=labB[1];for(let i=0;i<=n;i++){const x=(i%LC)*LW,y=(i/LC|0)*LH,o=off[i],k=i===n?3:kinds[i],lit=(have[i]||0);
   for(const q of[g,b]){q.save();q.beginPath();q.rect(x,y,LW,LH);q.clip()}
   const c=o?['#4b524e','#363c39']:k===2?['#e2a077','#bd7049']:k===3?['#dfe4e1','#a9b2ae']:['#f3d588','#cf9f46'];const q=g.createLinearGradient(x,y,x+LW*.3,y+LH);q.addColorStop(0,c[0]);q.addColorStop(1,c[1]);g.fillStyle=q;g.fillRect(x,y,LW,LH);b.fillStyle='#fff';b.fillRect(x,y,LW,LH);
@@ -49,6 +49,7 @@ function join(list){let nv=0,ni=0;for(const[g]of list){nv+=g.attributes.position
  const o=new T3.BufferGeometry();o.setAttribute('position',new T3.BufferAttribute(P,3));o.setAttribute('normal',new T3.BufferAttribute(N,3));o.setAttribute('uv',new T3.BufferAttribute(U,2));o.setIndex(new T3.BufferAttribute(I,1));return o}
 function fuse(root,moving){root.updateWorldMatrix(true,true);const inv=root.matrixWorld.clone().invert(),sets=new Map();(function walk(o){for(const c of o.children){if(moving.has(c))continue;if(c.isMesh&&!c.isInstancedMesh){const k=[c.material.uuid,c.castShadow,c.receiveShadow,c.renderOrder].join();sets.has(k)||sets.set(k,[]);sets.get(k).push(c)}walk(c)}})(root);
  for(const l of sets.values()){if(l.length<2)continue;const a=l[0],m=new T3.Mesh(join(l.map(o=>[o.geometry,inv.clone().multiply(o.matrixWorld)])),a.material);m.castShadow=a.castShadow;m.receiveShadow=a.receiveShadow;m.renderOrder=a.renderOrder;for(const o of l)o.removeFromParent();root.add(m)}}
+const fine=m=>{m.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=max(vec3(0.),diffuseColor.rgb+(texture2D(map,vMapUv*3.7+.31).rgb-texture2D(map,vMapUv*3.7+.31,5.).rgb)*.42+(texture2D(map,vMapUv.yx*9.1).rgb-texture2D(map,vMapUv.yx*9.1,4.).rgb)*.2);')};m.customProgramCacheKey=()=>'fine';return m};
 function makeMats(){const M=o=>new T3.MeshStandardMaterial(o),P=o=>new T3.MeshPhysicalMaterial(o);
  mats={M,P,chrome:M({color:0xe9eeec,metalness:1,roughness:.1}),steel:M({color:0xaab3af,metalness:1,roughness:.3}),gun:M({color:0x4d5753,metalness:1,roughness:.36}),dark:M({color:0x20272a,metalness:1,roughness:.42}),brass:M({color:0xe3ad4c,metalness:1,roughness:.17}),brassB:M({color:0xc9933c,metalness:1,roughness:.36}),copper:M({color:0xd98a5e,metalness:1,roughness:.24}),gold:M({color:0xffcb5c,metalness:1,roughness:.27,envMapIntensity:1.5,emissive:0x8a5508,emissiveIntensity:.5}),black:M({color:0x0a0d0c,metalness:.5,roughness:.45}),
   lampOn:new T3.MeshBasicMaterial({color:new T3.Color(0xffc766).multiplyScalar(3.4)}),lampOff:M({color:0x2a2216,metalness:.6,roughness:.25})}}
@@ -56,7 +57,7 @@ function build(){makeMats();const{M,P,chrome,steel,gun,dark,brass,brassB,black}=
  // wall of polished marble
  const wt=new T3.TextureLoader().load('marble.webp',()=>{need=true;kick()});wt.colorSpace=T3.SRGBColorSpace;wt.wrapS=wt.wrapT=T3.RepeatWrapping;wt.repeat.set(4.6,4.6);wt.offset.set(.13,.37);wt.anisotropy=8;mats.marbleT=wt;
  const ws=new T3.Shape();ws.moveTo(-15,-15);ws.lineTo(15,-15);ws.lineTo(15,15);ws.lineTo(-15,15);const hole=new T3.Path();hole.absarc(0,0,1.3,0,TAU,true);ws.holes.push(hole);const wg=new T3.ShapeGeometry(ws,64),wu=wg.attributes.uv,wp=wg.attributes.position;for(let i=0;i<wu.count;i++)wu.setXY(i,wp.getX(i)/30+.5,wp.getY(i)/30+.5);
- mats.marble=P({map:wt,metalness:0,specularIntensity:.6,roughness:.2,envMapIntensity:.3,color:0xb4c4bb});const wall=mesh(outside,wg,mats.marble,0,0,-.12);wall.receiveShadow=true;
+ mats.marble=P({map:wt,metalness:0,specularIntensity:.6,roughness:.2,envMapIntensity:.3,color:0xb4c4bb});fine(mats.marble);const wall=mesh(outside,wg,mats.marble,0,0,-.12);wall.receiveShadow=true;
  {const[c,g]=cvs(512),q=g.createRadialGradient(256,256,130,256,256,254);q.addColorStop(0,'rgba(0,0,0,.95)');q.addColorStop(.28,'rgba(0,0,0,.8)');q.addColorStop(.6,'rgba(0,0,0,.28)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,512,512);const m=mesh(outside,planar(new T3.RingGeometry(1.3,2.4,96,1),2.4),new T3.MeshBasicMaterial({map:tex(c),transparent:true,depthWrite:false}),.05,-.1,-.115);m.renderOrder=1}
  for(const[y,h]of[[1.9,.022],[1.955,.008]])mesh(outside,rb(30,h,.02,.002,.003,1),brass,0,-y,-.115);
  // frame: machined steps
@@ -108,7 +109,7 @@ function build(){makeMats();const{M,P,chrome,steel,gun,dark,brass,brassB,black}=
  key=new T3.DirectionalLight(0xfff0d4,2.9);key.position.set(-2.4,3.4,5.2);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=4;key.shadow.bias=-.0005;key.shadow.normalBias=.01;key.shadow.autoUpdate=false;scene.add(key,key.target);
  const f=new T3.DirectionalLight(0xbfe0d2,.35);f.position.set(4,-1.5,4);scene.add(f);roomLights.fill=f;frustum(0);
  // names
- labC=cvs(LC*LW,8*LH);labB=cvs(LC*LW,8*LH);labT=tex(labC[0]);labU=tex(labB[0],false);
+ labC=cvs(LC*LW*LS,8*LH*LS);labB=cvs(LC*LW,8*LH);labC[1].scale(LS,LS);labT=tex(labC[0]);labU=tex(labB[0],false);
  spot=new T3.SpotLight(0xffe6bd,0,14,.95,.7,1.4);spot.castShadow=true;spot.shadow.mapSize.set(2048,2048);spot.shadow.bias=-.0008;spot.shadow.normalBias=.012;spot.shadow.radius=5;spot.shadow.autoUpdate=false;scene.add(spot,spot.target);
  boxLight=new T3.PointLight(0xffc979,0,2.6,1.5);scene.add(boxLight);
  // dust in the air
@@ -124,12 +125,12 @@ function buildRoom(kind){lay=kind;if(room){scene.remove(room);room.traverse(o=>{
  RM={cols,rows,BW,BH,gw,gh,yc,hw,top,bot};
  const depth=-ZB-1.05,zc=ZB+depth/2;
  // floor, ceiling, back wall
- const ft=mats.marbleT.clone();ft.repeat.set(1,1);ft.offset.set(.21,.33);ft.needsUpdate=true;const fl=mesh(room,new T3.PlaneGeometry(hw*2,depth).rotateX(-Math.PI/2),P({map:ft,metalness:0,specularIntensity:.22,color:0x8fa197,roughness:.12,envMapIntensity:.55}),0,bot,zc);fl.receiveShadow=true;
+ const ft=mats.marbleT.clone();ft.repeat.set(1,1);ft.offset.set(.21,.33);ft.needsUpdate=true;const fl=mesh(room,new T3.PlaneGeometry(hw*2,depth).rotateX(-Math.PI/2),fine(P({map:ft,metalness:0,specularIntensity:.22,color:0x8fa197,roughness:.12,envMapIntensity:.55})),0,bot,zc);fl.receiveShadow=true;
  mesh(room,rb(hw*2,.05,.03,.004,.006,2),brass,0,bot+.03,ZB+.16);mesh(room,rb(hw*2,.012,.03,.003,.003,1),brass,0,bot+.075,ZB+.16);
  mesh(room,new T3.PlaneGeometry(hw*2,depth).rotateX(Math.PI/2),M({color:0x26302b,metalness:.7,roughness:.45}),0,top,zc);
  const bw=mesh(room,new T3.PlaneGeometry(hw*2,top-bot),P({map:ft,metalness:0,specularIntensity:.22,roughness:.2,envMapIntensity:.5}),0,(top+bot)/2,ZB-.52);bw.receiveShadow=true;
  // surround of the box wall: marble skirting above, below and beside it
- const sur=(w,h,x,y)=>{if(w<=0||h<=0)return;const o=mesh(room,new T3.PlaneGeometry(w,h),P({map:ft,metalness:0,specularIntensity:.22,color:0xaebfb5,roughness:.55,envMapIntensity:.4}),x,y,ZB+.06);const u=o.geometry.attributes.uv,p=o.geometry.attributes.position;for(let i=0;i<u.count;i++)u.setXY(i,(p.getX(i)+x)/5+.5,(p.getY(i)+y)/5+.5);o.receiveShadow=true};
+ const sm2=fine(P({map:ft,metalness:0,specularIntensity:.22,color:0xaebfb5,roughness:.55,envMapIntensity:.4}));const sur=(w,h,x,y)=>{if(w<=0||h<=0)return;const o=mesh(room,new T3.PlaneGeometry(w,h),sm2,x,y,ZB+.06);const u=o.geometry.attributes.uv,p=o.geometry.attributes.position;for(let i=0;i<u.count;i++)u.setXY(i,(p.getX(i)+x)/5+.5,(p.getY(i)+y)/5+.5);o.receiveShadow=true};
  const e=.05;sur(hw*2,top-(yc+gh/2)-e,0,(top+yc+gh/2+e)/2);sur(hw*2,yc-gh/2-e-bot,0,(bot+yc-gh/2-e)/2);for(const s of[-1,1])sur(hw-gw/2-e,gh+2*e,s*(hw+gw/2+e)/2,yc);
  // the steel grid that holds the boxes, with a brass moulding round it
  const hb=rb(gw+.1,.058,.16,.006,.008,3),vb=rb(.058,gh+.1,.158,.006,.008,3);for(let r=0;r<=rows;r++)mesh(room,hb,gun,0,yc-gh/2+r*BH,ZB+.02,1);for(let c=0;c<=cols;c++)mesh(room,vb,gun,-gw/2+c*BW,yc,ZB+.02,1);
@@ -200,19 +201,26 @@ function makePost(){const gl=ren.getContext();if(!ren.capabilities.isWebGL2||!(g
  const blur=S('varying vec2 v;uniform sampler2D t;uniform vec2 d;void main(){vec3 c=texture2D(t,v).rgb*.2042;c+=(texture2D(t,v+d*1.407).rgb+texture2D(t,v-d*1.407).rgb)*.3045;c+=(texture2D(t,v+d*3.294).rgb+texture2D(t,v-d*3.294).rgb)*.0934;gl_FragColor=vec4(c,1.);}',{t:{value:null},d:{value:new T3.Vector2()}});
  const mixM=S('varying vec2 v;uniform sampler2D t,a,b,c;uniform float n,f;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}void main(){vec3 s=texture2D(t,v).rgb;s+=texture2D(a,v).rgb*.16+texture2D(b,v).rgb*.16+texture2D(c,v).rgb*.2;vec2 q=v-.5;s*=mix(1.,smoothstep(.95,.25,length(q)),.5);s*=1.-f;gl_FragColor=vec4(s,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\ngl_FragColor.rgb+=(h(gl_FragCoord.xy+n)-.5)*.022;}',{t:{value:main.texture},a:{value:R[0][0].texture},b:{value:R[1][0].texture},c:{value:R[2][0].texture},n:{value:0},f:{value:0}});
  const q=new T3.Mesh(g,down);q.frustumCulled=false;const s2=new T3.Scene();s2.add(q);const c2=new T3.Camera(),run=(m,t)=>{q.material=m;ren.setRenderTarget(t);ren.render(s2,c2)};
- return{main,quick,size(w,h){w=Math.max(4,w|0);h=Math.max(4,h|0);main.setSize(w,h);const k=Math.min(1,qk/dpr);quick.setSize(w*k|0,h*k|0);R.forEach((r,i)=>r.forEach(t=>t.setSize(Math.max(2,w>>(i*2>>0)+2),Math.max(2,h>>(i*2)+2))))},
+ return{main,quick,size(w,h){w=Math.max(4,w|0);h=Math.max(4,h|0);if(w*h>2.6e6!==main.samples<4){main.dispose();main.samples=w*h>2.6e6?2:4}main.setSize(w,h);const k=Math.min(1,Math.min(qk,Math.sqrt(2.6e6/(W*H)))/dpr);quick.setSize(w*k|0,h*k|0);const f=Math.min(1,2/dpr);w=w*f|0;h=h*f|0;R.forEach((r,i)=>r.forEach(t=>t.setSize(Math.max(2,w>>(i*2>>0)+2),Math.max(2,h>>(i*2)+2))))},
   draw(to){const m=moving()?quick:main;ren.setRenderTarget(m);ren.render(scene,cam);if(to)return;mixM.uniforms.t.value=m.texture;let src=m;R.forEach((r,i)=>{down.uniforms.t.value=src.texture;down.uniforms.p.value.set(1/src.width,1/src.height);down.uniforms.k.value=i?0:1.05;run(down,r[0]);for(const x of[1,1.9]){blur.uniforms.t.value=r[0].texture;blur.uniforms.d.value.set(x/r[0].width,0);run(blur,r[1]);blur.uniforms.t.value=r[1].texture;blur.uniforms.d.value.set(0,x/r[0].height);run(blur,r[0])}src=r[0]});mixM.uniforms.n.value=quiet?0:st.t*60%97;mixM.uniforms.f.value=Math.sin(Math.min(1,st.fade)*Math.PI/2);run(mixM,null)}}}
-const moving=()=>st.p!==st.pT&&st.p>0&&st.p<1;let qk=1.5;try{qk=+localStorage['cracked-it-qk']||1.5}catch(e){}
+/* sharpness: a still picture is always drawn at the full resolution of the screen, and never under 1480 lines. Only while things travel is it drawn a little lower, by as much as the device needs */
+const walking=()=>st.p!==st.pT&&st.p>0&&st.p<1,far=(a,b)=>Math.abs(a.x-b.x)*b.s+Math.abs(a.y-b.y)*b.s+Math.abs(a.cx-b.cx)+Math.abs(a.cy-b.cy)>4||Math.abs(a.s/b.s-1)>.012,moving=()=>walking()||(st.p<1&&far(shot,goal))||(st.p>0&&far(ins,insG))||boxes.some(b=>Math.abs(b.to-b.open)>.03);
+let qk=2,safe=false,weak=false,heavy=0;try{qk=+localStorage['cracked-it-q2']||2;weak=!!localStorage['cracked-it-weak']}catch(e){}
+let noGpu=false;// noGpu: no graphics chip, so nothing beyond the screen's own resolution. weak: even that was too much at rest
+const sharp=()=>{const d=window.devicePixelRatio||1,k=weak?Math.min(d,2):Math.min(3,Math.max(d,noGpu?0:1480/H));return Math.max(1,Math.min(k,safe?2:Math.sqrt(5.2e6/(W*H))))};
 function draw(){camera();pose();if(post)post.draw();else ren.render(scene,cam);need=false}
-let slow=0,stopT=false,pace=1/60,fly=[0,0];
+let slow=0,stopT=false,pace=1/60,fly=[0,0],gap=.03,drew=false;
 function tick(now){raf=0;if(stopT||dead)return;const raw=(now-last)/1000;last=now;
  // steady steps: follow the average speed of the screen, so one late frame slows the movement for a moment and never makes it jump
- pace+=(cl(raw,.004,.05)-pace)*.12;const dt=cl(raw,pace*.75,pace*1.25),fl=moving(),active=step(dt);idle+=dt;
- if(fl&&raw<.4){fly[0]+=raw;fly[1]++}else if(!fl&&fly[1]>20){const a=fly[0]/fly[1];fly=[0,0];if(a>.024&&qk>.8&&dpr>=1){qk=Math.max(.8,qk*.8);try{localStorage['cracked-it-qk']=qk}catch(e){}if(post)post.size(W*dpr,H*dpr);need=true}}
- if(need||active||(!quiet&&!covered&&idle>.03)){if(!covered||need||active){draw();idle=0;if(active&&!moving()&&raw>.04&&raw<.4){if(++slow>12&&dpr>1){dpr=Math.max(1,dpr*.82);size(W,H);slow=0}}else slow=Math.max(0,slow-.5)}}
+ pace+=(cl(raw,.004,.05)-pace)*.12;const dt=cl(raw,pace*.75,pace*1.25),fl=walking(),active=step(dt);idle+=dt;
+ if(fl&&raw<.4){fly[0]+=raw;fly[1]++}else if(!fl&&fly[1]>20){const a=fly[0]/fly[1];fly=[0,0];if(a>.024&&qk>1.3){qk=Math.max(1.3,qk*.84);try{localStorage['cracked-it-q2']=qk}catch(e){}if(post)post.size(W*dpr,H*dpr);need=true}}
+ // at rest only small things drift. A device that finds the full picture heavy draws it less often, never less sharply
+ if(drew&&!active&&warmed&&raw<4&&!weak){heavy=raw>.11?heavy+1:0;if(heavy>3){weak=true;try{localStorage['cracked-it-weak']=1}catch(e){}size(innerWidth,innerHeight)}}
+ if(drew&&!active&&raw<.4)gap=cl(gap+(raw>.03?.012:-.002),.03,.12);drew=false;
+ if(need||active||(!quiet&&!covered&&idle>gap)){if(!covered||need||active){draw();idle=0;drew=!active}}
  if(active||need||(!quiet&&!covered))kick();else running=false}
 function kick(){if(dead||!ren||stopT||document.hidden)return;if(!raf){if(!running){last=performance.now();running=true}raf=requestAnimationFrame(tick)}}
-let was='';function size(w,h){W=w;H=h;if(!ren)return;const id=[w,h,dpr].join();if(id===was){need=true;kick();return}was=id;ren.setPixelRatio(dpr);ren.setSize(w,h,false);if(post)post.size(w*dpr,h*dpr);const k=w>=900||w>h*1.05?'wide':'tall';if(k!==lay){const s=st.sel;st.sel=-1;buildRoom(k);if(s>=0){select(s);boxes[s].open=1}}need=true;kick()}
+let was='';function size(w,h){const tall=w>=900||w>h*1.05?'wide':'tall';w=(cv&&cv.clientWidth)||w;h=(cv&&cv.clientHeight)||h;W=w;H=h;if(!ren)return;dpr=sharp();const id=[w,h,dpr].join();if(id===was){need=true;kick();return}was=id;ren.setPixelRatio(dpr);ren.setSize(w,h,false);if(post)post.size(w*dpr,h*dpr);const k=tall;if(k!==lay){const s=st.sel;st.sel=-1;buildRoom(k);if(s>=0){select(s);boxes[s].open=1}}need=true;kick()}
 function look(g,now){Object.assign(goal,g);if(now||quiet)Object.assign(shot,goal);need=true;kick()}
 // the view inside. i<0 is the whole wall, otherwise one box. b is the free space on the screen {l,t,r,b}
 function inside(i,b,now){if(dead||!ren)return;const cx=(b.l+b.r)/2,cy=(b.t+b.b)/2;let g;if(i<0||!boxes[i]){const lo=RM.shy-.12,hi=RM.yc+RM.gh/2+.12,s=Math.min((b.r-b.l)/(RM.gw+.22),(b.b-b.t)/(hi-lo));g={x:0,y:(hi+lo)/2,s,cx,cy}}else g={x:boxes[i].x,y:boxes[i].y,s:Math.min((b.r-b.l)/1.12,(b.b-b.t)/.98),cx,cy};Object.assign(insG,g);if(now||quiet)Object.assign(ins,insG);select(i);need=true;kick()}
@@ -225,9 +233,9 @@ let wt=0;function later(){clearTimeout(wt);wt=setTimeout(()=>{if(dead||!room||wa
 function warm(){if(dead||!room||warmed)return;warmed=true;clearTimeout(wt);if(!post||st.p>0){need=true;return}try{for(const i of[1,2,6])if(boxes[i]){prop(i);boxes[i].prop.visible=false}const p=st.p,q=st.pT,a=st.ang;for(const[x,y]of[[.45,1],[.8,1],[1,1]]){st.p=x;st.pT=y;st.ang=x*1.9;camera();pose();post.draw(true)}st.p=p;st.pT=q;st.ang=a;poseKey='';ren.setRenderTarget(null);need=true;kick()}catch(e){console.warn(e)}}
 function fail(){dead=true;if(raf)cancelAnimationFrame(raf);onDead()}
 function init(o){cv=o.canvas;onDead=o.onDead||onDead;quiet=o.quiet;n=o.names.length;names=o.names;kinds=o.kinds;st.pts=o.pts;barMax=o.pts.reduce((a,b)=>a+b,0);have=o.have.slice();off=o.off.slice();st.shown=o.shown;st.bolt=Array(NB).fill(0);T3=window.THREE;
- try{if(o.dead||!T3)throw 0;ren=new T3.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});ren.outputColorSpace=T3.SRGBColorSpace;ren.toneMapping=T3.ACESFilmicToneMapping;ren.toneMappingExposure=1;ren.shadowMap.enabled=true;ren.shadowMap.type=T3.PCFSoftShadowMap;scene=new T3.Scene();scene.background=new T3.Color(0x040a08);cam=new T3.PerspectiveCamera(20,1,2,40);dpr=Math.min(window.devicePixelRatio||1,2);scene.environment=K.env(T3,ren);build();post=makePost()}catch(e){if(e)console.warn(String(e&&e.stack||e));fail();return}
+ try{if(o.dead||!T3)throw 0;ren=new T3.WebGLRenderer({canvas:cv,antialias:!window.WebGL2RenderingContext,powerPreference:'high-performance'});ren.outputColorSpace=T3.SRGBColorSpace;ren.toneMapping=T3.ACESFilmicToneMapping;ren.toneMappingExposure=1;ren.shadowMap.enabled=true;ren.shadowMap.type=T3.PCFSoftShadowMap;scene=new T3.Scene();scene.background=new T3.Color(0x040a08);cam=new T3.PerspectiveCamera(20,1,2,40);{const g=ren.getContext(),x=g.getExtension('WEBGL_debug_renderer_info');noGpu=/swiftshader|llvmpipe|software|basic render/i.test(x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):'')}scene.environment=K.env(T3,ren);build();post=makePost()}catch(e){if(e)console.warn(String(e&&e.stack||e));fail();return}
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(raf)cancelAnimationFrame(raf);raf=0;running=false;st.lost=true;setTimeout(()=>{if(st.lost)fail()},6000)});
- cv.addEventListener('webglcontextrestored',()=>{st.lost=false;scene.environment=K.env(T3,ren);key.shadow.needsUpdate=spotOld=true;warmed=false;later();need=true;kick()});
+ cv.addEventListener('webglcontextrestored',()=>{st.lost=false;safe=true;was='';size(innerWidth,innerHeight);scene.environment=K.env(T3,ren);key.shadow.needsUpdate=spotOld=true;warmed=false;later();need=true;kick()});
  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!quiet){eye.tx=e.clientX/W*2-1;eye.ty=1-e.clientY/H*2;kick()}},{passive:true});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){need=true;last=performance.now();kick()}})}
 return{init,redial(){if(!dead&&ren){redraw();labels();need=true;kick()}},set,size,look,inside,enter,rects,select,hot:hotTo,st,ang,kick,total,RO,eye,get dead(){return dead},get shot(){return shot},get dpr(){return dpr},get ren(){return ren},
