@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><title>The deep</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2b1e20"><meta name="color-scheme" content="dark">
+<meta name="description" content="Write a note, sink it, and it ends up in Obsidian.">
+<link rel="icon" type="image/png" sizes="32x32" href="logo-32.png"><link rel="icon" type="image/png" sizes="512x512" href="logo-512.png"><link rel="apple-touch-icon" href="logo-180.png"><link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-title" content="The deep"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="deep.css?v=c34fe237f7">
+<link rel="preload" as="font" type="font/woff2" href="f/smooch.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="f/voll.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="f/bebas.woff2" crossorigin>
+<link rel="preload" as="image" href="art/sea-tall.webp" media="(max-width:720px)"><link rel="preload" as="image" href="art/sea-wide.webp" media="(min-width:721px)"><link rel="preload" as="image" href="art/boat.webp"><link rel="preload" as="image" href="art/lamp.webp"><link rel="preload" as="image" href="art/eye-white.webp"><link rel="preload" as="image" href="art/eye-iris.webp"><link rel="preload" as="image" href="art/eye-pupil.webp"><link rel="preload" as="image" href="art/eye-shade.webp"><link rel="preload" as="image" href="art/lid.webp"><link rel="preload" as="image" href="art/M.webp"></head>
+<body data-view="write" class="loading bare">
+<canvas id="sea" aria-hidden="true"></canvas>
+<div id="open" aria-hidden="true"><img src="logo.webp" width="132" height="132" alt=""><b>The deep</b></div>
+
+<main id="v-write" class="view">
+  <h1 class="hide">The deep</h1>
+  <button id="to-notes" class="corner"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M7 9L30 5 38 9 38 36 15 41 7 36z" fill="#1a1112"/><path d="M8 10L30 6.500 30 33 8 36z" fill="#6d2a22"/><path d="M8 10L18 8.300 16 35 8 36z" fill="#8f3c2c"/><path d="M30 6.500L37 10 37 35 30 33z" fill="#3b1719"/><path d="M9 36.500L30 33.500 36 35.500 15 39.500z" fill="#e2d5b0"/><path d="M15 39.500L36 35.500 36 36.800 15 40.600z" fill="#a8956c"/><path d="M13 14L26 12 26 19 13 21z" fill="#d9caa2"/><path d="M15 17.200L24 15.800" stroke="#4b2320" stroke-width="1.500"/><path d="M22 34.700L26 34.100 26 43 24 40.800 22 43.400z" fill="#d9632c"/></svg><span>Logbook</span></button>
+  <div class="gauge"><svg viewBox="0 0 176 56" aria-hidden="true"><path d="M12 28L20 6 60 1 118 2 158 7 165 29z" fill="#090909"/><path d="M12 28L20 6 60 1 118 2 158 7 165 29" fill="none" stroke="#a5855a" stroke-width="2"/><path d="M4 28L172 27" stroke="#f1eee4" stroke-width="2.200"/><path d="M40 28L46 50 88 54 131 49 136 28z" fill="#4a1c20"/><path d="M40 28L46 50 88 54 131 49 136 28" fill="none" stroke="#a5855a" stroke-width="1.600"/></svg><b id="metres"></b><span id="count"></span></div>
+  <button id="to-sync" class="corner"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M2 14L17 11 17 17z" fill="#ffe3a0" opacity=".75"/><path d="M42 8L27 11 27 17 42 20z" fill="#ffe3a0" opacity=".5"/><path d="M15 38L17.500 18 26.500 18 29 38z" fill="#1a1112"/><path d="M16 38L18.300 18 22 18 22 38z" fill="#e2d5b0"/><path d="M22 18L25.700 18 28 38 22 38z" fill="#8a7a63"/><path d="M17.400 26L18 21 26 21 26.600 26z" fill="#a03a2a"/><path d="M16.600 34L17 30 27 30 27.500 34z" fill="#a03a2a"/><path d="M22 21L26 21 26.600 26 22 26zM22 30L27 30 27.500 34 22 34z" fill="#5c1f1d"/><path d="M18.500 18L18.500 11 25.500 11 25.500 18z" fill="#ffcf6e"/><path d="M20.600 18L20.600 11 23.200 11 23.200 18z" fill="#fff9e0"/><path d="M16.500 11L22 4 27.500 11z" fill="#4a1c20"/><path d="M16.500 11L22 4 22 11z" fill="#8a3a2a"/><path d="M6 42L12 37 20 38 31 36 38 42z" fill="#2b2220"/><path d="M12 37L20 38 16 42 6 42z" fill="#54433a"/></svg><span>Sync</span><i id="badge" hidden></i></button>
+  <div id="flags" role="group" aria-label="Open a project"></div>
+  <form id="wf" class="box" autocomplete="off" data-cut="box">
+    <button type="button" class="wait" id="wait" data-cut="slip" hidden></button>
+    <div class="tab" aria-hidden="true">New note</div>
+    <div class="head"><label for="wt">What did you drag up?</label><span id="goes">Goes to Obsidian</span><a id="now" target="_blank" rel="noopener" hidden>Send straight there</a></div>
+    <div class="write" id="write"><textarea id="wt" maxlength="20000" placeholder="Write a new note"></textarea><label class="hide" for="wn">Name of the note</label><input id="wn" maxlength="80" enterkeyhint="done" placeholder="Name it, or it uses your first words"></div>
+    <div class="dirs" id="dirs" role="group" aria-label="Which project does it go in?" hidden></div>
+    <div class="row"><button type="button" class="pick" id="into" aria-expanded="false" aria-controls="dirs"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2 9V2h7M21 2h7v7M28 21v7h-7M9 28H2v-7" fill="none" stroke="#f1eee4" stroke-width="2.600"/><g id="ico"><path d="M8 15L10 9 16 7 22 10 23 15 20 17 18 15 15 17 12 15 10 17z"/><path d="M10.300 17h1.800v6h-1.800zM14.200 18h1.800v6h-1.800zM18.200 17h1.800v6h-1.800z"/></g></svg><span id="intot"></span></button><button class="btn" id="sink" data-cut="red" disabled><span>Sink it</span></button></div>
+  </form>
+</main>
+
+<main id="v-notes" class="view page" hidden>
+  <div class="top"><button class="back" data-go="write">Back to the boat</button><div class="find"><label class="hide" for="find">Search every note</label><input id="find" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search"></div></div>
+  <div class="book" data-cut="page">
+    <section class="left"><div class="title"><h1 id="nt"></h1><p id="nk"></p></div><div class="plate" data-cut="plate" id="nplate"><canvas aria-hidden="true"></canvas></div><div class="caught"><b class="ribbon" id="ns"></b><p id="nf"></p></div></section>
+    <section class="right"><ul id="nl" class="list"></ul><p id="n0" class="none" hidden></p><div class="foot"><button class="btn wide" id="nnew" data-cut="wine"><span></span></button></div></section>
+    <nav class="tabs" id="tabs" aria-label="Projects"></nav>
+  </div>
+</main>
+
+<main id="v-note" class="view page" hidden>
+  <div class="top"><button class="back" id="nback">Back</button></div>
+  <div class="book one" data-cut="page">
+    <div class="strip"><b class="ribbon" id="rf0"></b><span id="rs"></span></div>
+    <h1 id="rt"></h1><div id="rbody"></div><ul id="rwait" class="list"></ul>
+    <div class="acts" id="ract"><button class="btn" id="radd" data-cut="wine"><span>Add to the end</span></button><button class="btn" id="rchg" data-cut="ink"><span>Change this note</span></button><label class="btn mv" id="rmovew" data-cut="ink"><span>Move it</span><select id="rmove" aria-label="Move this note to another project"></select></label><a class="ln" id="robs" target="_blank" rel="noopener">Open in Obsidian</a></div>
+    <form id="rf" hidden><label class="q" for="rx" id="rq"></label><div class="slate" data-cut="panel"><textarea id="rx" maxlength="60000"></textarea></div><p class="help" id="rhelp"></p><div class="acts"><button class="btn" id="rsave" data-cut="wine"><span></span></button><button type="button" class="ln" id="rcancel">Cancel</button></div></form>
+    <canvas id="drift" aria-hidden="true"></canvas>
+  </div>
+</main>
+
+<main id="v-project" class="view page" hidden>
+  <div class="top"><button class="back" data-go="notes">Back to the logbook</button></div>
+  <div class="book" data-cut="page">
+    <section class="left"><div class="title"><h1>New project</h1><p id="pk"></p></div><div class="plate" data-cut="plate" id="pplate"><canvas aria-hidden="true"></canvas></div><p class="under" id="ps"></p></section>
+    <section class="right"><form id="pf" autocomplete="off"><label class="q" for="pn">What is it called?</label><div class="slate" data-cut="panel"><input id="pn" maxlength="40" enterkeyhint="next"></div><label class="q" for="px">What is it for? You can leave this empty</label><div class="slate" data-cut="panel"><textarea id="px" maxlength="2000"></textarea></div><div class="acts"><button class="btn wide" id="psave" data-cut="wine" disabled><span>Make project</span></button></div></form></section>
+  </div>
+</main>
+
+<main id="v-sync" class="view page" hidden>
+  <canvas id="night" aria-hidden="true"></canvas>
+  <a id="whale" target="_blank" rel="noopener" aria-label="Open Obsidian"><span>Open Obsidian</span></a>
+  <div class="top"><button class="back" data-go="write">Back to the boat</button></div>
+  <div class="radio">
+    <div class="box still" data-cut="box"><div class="tab" aria-hidden="true">Sync</div><div class="head"><h1 id="st"></h1></div><div class="in"><p id="ss" role="status"></p><ul id="sl" class="list dark"></ul><div class="acts"><button class="btn" id="sgo" data-cut="red"><span>Sync now</span></button><a class="ln" id="sobs" target="_blank" rel="noopener">Open Obsidian</a></div></div></div>
+    <div class="how"><div id="home"><h2>Make it an app</h2><p id="isteps"></p><div class="acts"><button class="btn" id="inst" data-cut="red" hidden><span>Install it</span></button></div></div>
+    <h2 id="kt"></h2><div id="kon"><p><span id="kwhere"></span> The key stays on this device.</p><button class="ln" id="koff">Disconnect this device</button></div>
+    <div id="kset"><p id="kfirst"><b>Put it on your Home Screen first</b>, then open it from there and do this part. The app on your Home Screen keeps its own memory, so a key pasted here won’t carry over.</p>
+      <ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=The+deep&amp;description=Lets+The+deep+write+notes+to+my+vault&amp;expires_in=366&amp;contents=write" target="_blank" rel="noopener">Make a key on GitHub</a>. The name and the permission are filled in for you.</li><li>Under Repository access, choose <b>Only select repositories</b> and pick your vault. Nothing else.</li><li>Tap Generate token, copy it, and paste it here.</li></ol>
+      <form id="kf" autocomplete="off"><label class="q" for="kk">Your key</label><div class="slate" data-cut="panel"><input id="kk" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_"></div><label class="q" for="kv">The vault’s name on GitHub</label><div class="slate" data-cut="panel"><input id="kv" value="vault" maxlength="100" autocapitalize="off" spellcheck="false"></div><div class="acts"><button class="btn" id="ksave" data-cut="red"><span>Connect</span></button></div><p id="ks" role="status"></p></form>
+      <p>Keep the key to yourself: anyone who has it can read and change your vault. It lasts a year, then the app asks for a new one.</p></div>
+    <h2>Getting it onto your phone</h2><p>Your notes go to the vault online by themselves. Then open Obsidian, swipe down and tap <b>Fit: Fit Sync</b> to bring them onto your phone.</p>
+    <details id="quick"><summary>Skip the “Open in Obsidian?” question</summary><p>Your iPhone asks that, not this page. A free app called Scriptable gets you past it, and you only set it up once.</p>
+      <ol><li>Get <a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable</a> from the App Store.</li><li>In Scriptable, tap + and paste in the script below. Name it <b>Obsidian</b>, exactly like that.</li><li>Come back here and turn it on.</li></ol>
+      <div class="acts"><button class="btn" id="qcopy" data-cut="ink"><span>Copy the script</span></button><button class="btn" id="qon" data-cut="red" aria-pressed="false"><span>Turn it on</span></button></div><p id="qs" role="status"></p></details>
+    <h2>Your vault’s name in Obsidian</h2><form id="vf" autocomplete="off"><label class="hide" for="vn">Vault name</label><div class="slate" data-cut="panel"><input id="vn" maxlength="120" autocapitalize="off"></div><button class="btn" data-cut="ink"><span>Save</span></button></form><p>Only needed for the buttons that open Obsidian. It has to match exactly.</p></div>
+  </div>
+</main>
+
+<div id="toast" role="status" data-cut="panel" hidden><span></span><button type="button" hidden>Undo</button></div>
+<script src="art.js?v=b581b100be"></script><script src="jelly.js?v=9da7b7afe2"></script><script src="scene.js?v=3097eb98a2"></script><script src="hub.js?v=21b53df3ed"></script><script src="vault.js?v=fddf066f4e"></script><script src="app.js?v=9f2a550eb6"></script>
+</body></html>
