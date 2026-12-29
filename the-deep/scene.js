@@ -65,12 +65,15 @@ const Deep = (() => {
   function flush() { if (!V.length) return; if (gl) { gl.useProgram(P.col.p); gl.bindVertexArray(B.col); gl.bindBuffer(gl.ARRAY_BUFFER, B.c); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.DYNAMIC_DRAW); gl.uniform3f(P.col.u.cam, cam.x + cam.sx, cam.y + cam.sy, cam.s); gl.uniform2f(P.col.u.R, W, H); gl.drawArrays(gl.TRIANGLES, 0, V.length / 6); } else for (let i = 0; i < V.length; i += 18) { g2.fillStyle = `rgba(${V[i + 2] * 255},${V[i + 3] * 255},${V[i + 4] * 255},${V[i + 5]})`; g2.beginPath(); for (let k = 0; k < 18; k += 6) g2.lineTo(V[i + k] * cam.s + cam.x, V[i + k + 1] * cam.s + cam.y); g2.fill(); } V = []; }
 
   /* ---- where things go ---- */
-  let tallest = 0, seenW = 0;
+  let tallest = 0, seenW = 0, wx = 0;
+  /* Installed on an iPad, the page can be told it is shorter than the screen by the clock's strip. How much is missing, or 0 */
+  function short() { if (innerWidth < 721 || !(navigator.standalone || matchMedia('(display-mode: standalone)').matches)) return 0; const a = Math.max(screen.width, screen.height), b = Math.min(screen.width, screen.height), g = (innerWidth > innerHeight ? b : a) - innerHeight; return innerWidth === (innerWidth > innerHeight ? a : b) && g > 0 && g <= 60 ? g : 0; }
   function size() {
     if (seenW !== innerWidth) { seenW = innerWidth; tallest = 0; } tallest = Math.max(tallest, innerHeight);  // a keyboard must not squash the sea
-    W = innerWidth; H = W > 720 ? innerHeight : tallest; D = Math.min(devicePixelRatio || 1, 3); cam.wide = W > 720 && W / H >= .72;
-    if (cam.wide) { const f = W > 1300 ? .61 : .64; cam.s = Math.max(H / 660, W * f / 610, W * (1 - f) / 600); cam.x = W * f - 192 * cam.s; cam.y = -36 * cam.s; cam.dy = 0; }
-    else { cam.s = Math.min(H / 844, W / 390); const low = hooks.boxTop?.() ?? H * .7; if (H / 844 < W / 390) cam.s = Math.max(cam.s, W / 390 * .74); cam.x = W / 2 - 195 * cam.s; cam.y = -Math.max(0, 508 * cam.s - low); cam.dy = Math.max(0, (H / cam.s - 844) * .45); if (508 * cam.s + cam.y + cam.dy * cam.s > low) cam.dy = Math.max(0, (low - cam.y) / cam.s - 508); }
+    W = innerWidth; const gap = short(); H = W > 720 ? innerHeight + gap : tallest; document.documentElement.style.setProperty('--gap', gap + 'px'); wx = 0; D = Math.min(devicePixelRatio || 1, 3); cam.wide = W > 720 && W / H >= .72;
+    if (cam.wide && H > 560) { const f = W > 1300 ? .61 : .62; cam.s = Math.max(H / 772, W / 1160); cam.x = W * f - 192 * cam.s; cam.y = -Math.min(36, Math.max(0, 844 - H / cam.s)) * cam.s; cam.dy = Math.max(0, (H - cam.y) / cam.s - 734); wx = Math.max(0, cam.x / cam.s - 425 + 6); }
+    else if (cam.wide) { const f = W > 1300 ? .61 : .64; cam.s = Math.max(H / 660, W * f / 610, W * (1 - f) / 600); cam.x = W * f - 192 * cam.s; cam.y = -36 * cam.s; cam.dy = 0; }
+    else { cam.s = Math.min(H / 844, W / 390); const low = hooks.boxTop?.() ?? H * .7; if (H / 844 < W / 390) cam.s = Math.max(cam.s, W / 390 * (W > 720 ? .69 : .74)); cam.x = W / 2 - 195 * cam.s; cam.y = -Math.max(0, 508 * cam.s - low); cam.dy = Math.max(0, (H / cam.s - 844) * .45); if (508 * cam.s + cam.y + cam.dy * cam.s > low) cam.dy = Math.max(0, (low - cam.y) / cam.s - 508); if (W > 720) cam.dy = Math.max(cam.dy, (H - cam.y) / cam.s - 734); }
     cvs.style.width = W + 'px'; cvs.style.height = H + 'px'; const q = D * Q; cvs.width = Math.round(W * q); cvs.height = Math.round(H * q); if (gl) gl.viewport(0, 0, cvs.width, cvs.height); else g2.setTransform(q, 0, 0, q, 0, 0);
     const n = Math.round(clamp(W * H / 3600, 90, 260)); snow = Array.from({ length: n }, (_, i) => ({ x: rnd(i) * W, y: rnd(i + .5) * H, z: .5 + rnd(i * 1.7), vx: 0, vy: 0, p: rnd(i * 2.3) * TAU })); place(); force = Math.max(force, 2); wake();
   }
@@ -140,11 +143,11 @@ const Deep = (() => {
   /* ---- one picture ---- */
   function paint() {
     if (gl) { gl.clearColor(.027, .043, .043, 1); gl.clear(gl.COLOR_BUFFER_BIT); } else { g2.fillStyle = '#070b0b'; g2.fillRect(0, 0, W, H); }
-    const wide = big(), sea = spr(wide ? 'sea-wide' : 'sea-tall'); if (wide) spr('sun', { dy: cam.wide ? 4 : 0, rect: [ART.sun[0] - (cam.wide ? 144 : 0), ...ART.sun.slice(1)] }); const touch = st.touch > 0 ? clamp(st.touch * 1.4) : 0, [tx, ty] = toWorld(st.px, st.py), DY = cam.dy;
+    const wide = big(), far = n => ({ rect: [ART[n][0] - wx, ART[n][1], ART[n][2] + wx, ART[n][3]] }), sea = wide ? spr('sea-wide', far('sea-wide')) : spr('sea-tall'); if (wide) spr('sun', { dy: cam.wide ? 4 : 0, rect: [ART.sun[0] - (cam.wide ? 144 : 0), ...ART.sun.slice(1)] }); const touch = st.touch > 0 ? clamp(st.touch * 1.4) : 0, [tx, ty] = toWorld(st.px, st.py), DY = cam.dy;
     if (gl) { for (let i = 0; i < 4; i++) { const x = [30, 150, 300, -120][i] + Math.sin(T * .11 + i * 2) * 22, w = [26, 14, 34, 30][i]; poly([[x, 146], [x + w, 144], [x + w * 1.5 - 58, 400 + w * 3], [x - 62, 370 + w * 3]], '#a9c4a0', .045 + .025 * Math.sin(T * .5 + i * 1.7)); } flush(); }
     const swim = small => jl.forEach(j => { if (!j.slot || j.slot[2] < 30 !== small) return; const [x, y] = at(j), r = j.slot[2], key = j.kind === 'lion' ? 'lion-s' : j.kind, q = JELLY_BOX[key]; spr('j-' + key, { rect: [x + q[0] * r, y + q[1] * r, q[2] * r, q[3] * r], mode: 1, p1: [x, y, r, j.ph], p2: [rope.v * .4, 0, 0, 0] }); j.x = x; j.y = y; });
     swim(true); beast(DY, touch, tx, ty); if (drop) taken();
-    const b = boatAt(); spr('boat', { mode: 4, p1: [258, 129, b.a, 0], p2: [0, b.y, 1, 1] }); spr(wide ? 'foam-wide' : 'foam-tall', { mode: 3, p1: [1, 0, 0, 0] });
+    const b = boatAt(); spr('boat', { mode: 4, p1: [258, 129, b.a, 0], p2: [0, b.y, 1, 1] }); spr(wide ? 'foam-wide' : 'foam-tall', { mode: 3, p1: [1, 0, 0, 0], ...(wide ? far('foam-wide') : {}) });
     const t = tip(), L = lampAt(), lag = clamp(-rope.v * 5, -14, 14), m = [mix(t[0], L[0], .55) + 7 + lag, mix(t[1], L[1] - 26, .5)], c = []; for (let i = 0; i <= 12; i++) { const k = i / 12, q = 1 - k; c.push([q * q * t[0] + 2 * q * k * m[0] + k * k * L[0], q * q * t[1] + 2 * q * k * m[1] + k * k * (L[1] - 26)]); } line(c, 1.5, '#120f10'); flush(); spr('lamp', { mode: 4, p1: [257, 296, -(rope.a + .081) * 1.1, 0], p2: [L[0] - 257, L[1] - 322, 1, 1] });
     swim(false); if (drop) { splash(); flush(); }
     const f = 1 + .05 * Math.sin(T * 7.3) * Math.sin(T * 3.1); glow(L[0], L[1], 105, [1, .81, .48], .62 * f); glow(224, 92 + b.y, 36, [1, .81, .48], .6 * f); if (st.lid < .9) glow(178, 452 + DY, 100, [.94, .54, .16], .17 * (1 - st.lid));
